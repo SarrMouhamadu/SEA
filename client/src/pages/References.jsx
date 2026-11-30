@@ -112,14 +112,14 @@ export default function References() {
         
         {/* En-tête de la page */}
         <div className="section-title-wrapper">
-          <span className="badge">Contrats & Réalisations Officielles</span>
+          <span className="badge">Contrats & Réalisations Récentes</span>
           <h1 className="section-title">Nos Références & Missions Réalisées</h1>
           <p className="section-subtitle">
-            Consultez les 18 projets et missions de référence majeurs conduits par SEnergyS Africa auprès des bailleurs internationaux, ministères, collectivités et leaders industriels.
+            Consultez une sélection de nos projets et missions de référence majeurs conduits par SEnergyS Africa auprès des bailleurs internationaux, ministères, collectivités et leaders industriels sur toute l'Afrique.
           </p>
         </div>
 
-        {/* Bandeau Chiffres Clés Références */}
+        {/* Bandeau Atouts Clés Références */}
         <div
           ref={kpiRef}
           style={{
@@ -130,16 +130,16 @@ export default function References() {
           }}
         >
           <div className="card" style={{ padding: '20px', textAlign: 'center', background: 'var(--theme-surface-alt)' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '32px', color: 'var(--theme-text)', fontWeight: 700 }}>
-              <AnimatedCounter end={18} duration={2600} trigger={kpiVisible} />
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--theme-text)', fontWeight: 700 }}>
+              Missions Récentes
             </div>
             <div style={{ fontSize: '13px', color: 'var(--theme-text-muted)', fontWeight: 500, marginTop: '4px' }}>
-              Missions d'ingénierie & conseil
+              Ingénierie & conseil stratégique
             </div>
           </div>
 
           <div className="card" style={{ padding: '20px', textAlign: 'center', background: 'var(--theme-surface-alt)' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '32px', color: 'var(--theme-text)', fontWeight: 700 }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--theme-text)', fontWeight: 700 }}>
               Multi-acteurs
             </div>
             <div style={{ fontSize: '13px', color: 'var(--theme-text-muted)', fontWeight: 500, marginTop: '4px' }}>
@@ -148,20 +148,20 @@ export default function References() {
           </div>
 
           <div className="card" style={{ padding: '20px', textAlign: 'center', background: 'var(--theme-surface-alt)' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '32px', color: 'var(--theme-text)', fontWeight: 700 }}>
-              <AnimatedCounter end={100} suffix="%" duration={2600} trigger={kpiVisible} />
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--theme-text)', fontWeight: 700 }}>
+              Cadres Validés
             </div>
             <div style={{ fontSize: '13px', color: 'var(--theme-text-muted)', fontWeight: 500, marginTop: '4px' }}>
-              Livrables & cadres validés
+              Livrables & stratégies opérationnelles
             </div>
           </div>
 
           <div className="card" style={{ padding: '20px', textAlign: 'center', background: 'var(--theme-surface-alt)' }}>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '32px', color: 'var(--theme-text)', fontWeight: 700 }}>
-              Sénégal & Bénin
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--theme-text)', fontWeight: 700 }}>
+              Toute l'Afrique
             </div>
             <div style={{ fontSize: '13px', color: 'var(--theme-text-muted)', fontWeight: 500, marginTop: '4px' }}>
-              Rayonnement Afrique de l'Ouest
+              Interventions sur l'ensemble du continent
             </div>
           </div>
         </div>
@@ -220,37 +220,37 @@ export default function References() {
               className={`filter-btn ${sectorFilter === 'all' ? 'active' : ''}`}
               onClick={() => setSectorFilter('all')}
             >
-              Tous les projets ({counts.all})
+              Tous les projets
             </button>
             <button
               className={`filter-btn ${sectorFilter === 'bailleurs' ? 'active' : ''}`}
               onClick={() => setSectorFilter('bailleurs')}
             >
-              Bailleurs & Coopération ({counts.bailleurs})
+              Bailleurs & Climat
             </button>
             <button
               className={`filter-btn ${sectorFilter === 'industrie' ? 'active' : ''}`}
               onClick={() => setSectorFilter('industrie')}
             >
-              Industrie & PME ({counts.industrie})
+              Industrie & PME
             </button>
             <button
               className={`filter-btn ${sectorFilter === 'public' ? 'active' : ''}`}
               onClick={() => setSectorFilter('public')}
             >
-              Secteur Public & CDN ({counts.public})
+              Secteur Public & Stratégie
             </button>
             <button
               className={`filter-btn ${sectorFilter === 'territoires' ? 'active' : ''}`}
               onClick={() => setSectorFilter('territoires')}
             >
-              Villes & Bâtiments ({counts.territoires})
+              Villes & Territoires
             </button>
             <button
               className={`filter-btn ${sectorFilter === 'formation' ? 'active' : ''}`}
               onClick={() => setSectorFilter('formation')}
             >
-              Formation & Digital ({counts.formation})
+              Formation & Digital
             </button>
           </div>
         </div>

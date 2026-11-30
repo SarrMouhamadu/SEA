@@ -15,11 +15,12 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
     email: '',
     phone: '',
     company: '',
+    nineaRccm: '',
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-
+ 
   if (!isOpen) return null;
 
   const handleAnswerChange = (field, value) => {
@@ -38,6 +39,7 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
     const contactEmail = contactData.email?.trim() || 'contact@autodiag.sn';
     const contactTel = contactData.phone?.trim() || '';
     const entreprise = contactData.company?.trim() || 'Entreprise non précisée';
+    const ninea = contactData.nineaRccm?.trim() || '';
 
     try {
       // 1. Enregistrement de l'autodiagnostic structuré pour l'administration
@@ -50,12 +52,14 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
             email: contactEmail,
             telephone: contactTel,
             fonction: 'Responsable',
+            nineaRccm: ninea,
             recontact: 'Oui (demande accompagnement express)',
             theme: answers.priority || 'Efficacité globale',
             commentaire: `Secteur: ${answers.sector} | Énergie: ${answers.energyType} | Consommation: ${answers.budgetTier}`
           },
           generalInfo: {
             nomEntreprise: entreprise,
+            nineaRccm: ninea,
             secteurActivite: answers.sector || 'Industrie & Services',
             factureAnnuelle: answers.budgetTier || 'Non précisé'
           },
@@ -76,8 +80,8 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
           email: contactEmail,
           phone: contactTel,
           company: entreprise,
-          subject: `[AUTODIAGNOSTIC EXPRESS] ${entreprise}`,
-          message: `Demande d'accompagnement express soumise via la modal :\n- Contact : ${contactNom}\n- Entreprise : ${entreprise}\n- Email : ${contactEmail}\n- Téléphone : ${contactTel}\n- Secteur : ${answers.sector}\n- Priorité : ${answers.priority}\n- Énergie : ${answers.energyType}\n- Consommation : ${answers.budgetTier}`
+          subject: `[AUTODIAGNOSTIC EXPRESS - VÉRIFICATION] ${entreprise}`,
+          message: `Demande d'accompagnement express soumise via la modal :\n- Contact : ${contactNom}\n- Entreprise : ${entreprise}\n- NINEA/RCCM : ${ninea}\n- Email : ${contactEmail}\n- Téléphone : ${contactTel}\n- Secteur : ${answers.sector}\n- Priorité : ${answers.priority}\n- Énergie : ${answers.energyType}\n- Consommation : ${answers.budgetTier}`
         })
       });
     } catch (err) {
@@ -149,7 +153,7 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
               <label className="diag-label">2. Votre enjeu prioritaire :</label>
               <div className="diag-options-grid">
                 {[
-                  { id: 'reduction-facture', label: 'Réduction de la facture énergétique (-15% à -25%)' },
+                  { id: 'reduction-facture', label: 'Réduction et optimisation de la facture énergétique' },
                   { id: 'optimisation-utilites', label: 'Optimisation des utilités thermiques et vapeur' },
                   { id: 'audit-iso', label: 'Audit énergétique complet (ISO 50001)' },
                   { id: 'finance-climat', label: 'Structuration éligible aux financements verts / ESG' },
@@ -199,17 +203,17 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
           </div>
         )}
 
-        {/* ================= ÉTAPE 2 : RÉSULTATS & RECOMMANDATIONS ================= */}
+        {/* ================= ÉTAPE 2 : RÉSULTATS & RECOMMANDATIONS (RÉSUMÉ) ================= */}
         {step === 2 && (
           <div className="diag-step-content">
             <div className="diag-results-banner">
               <div className="diag-kpi">
-                <span className="diag-kpi-num">-15% à -25%</span>
-                <span className="diag-kpi-label">Potentiel moyen d'économies d'énergie</span>
+                <span className="diag-kpi-num">Élevé</span>
+                <span className="diag-kpi-label">Potentiel d'économies d'énergie</span>
               </div>
               <div className="diag-kpi">
-                <span className="diag-kpi-num">&gt;93%</span>
-                <span className="diag-kpi-label">Rendement thermique cible</span>
+                <span className="diag-kpi-num">Haute Performance</span>
+                <span className="diag-kpi-label">Efficacité thermique & utilités</span>
               </div>
               <div className="diag-kpi">
                 <span className="diag-kpi-num">ISO 50001</span>
@@ -217,9 +221,23 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
               </div>
             </div>
 
+            <div style={{
+              background: 'rgba(232, 113, 43, 0.08)',
+              border: '1px solid rgba(232, 113, 43, 0.25)',
+              borderRadius: '12px',
+              padding: '14px 18px',
+              marginBottom: '20px',
+              fontSize: '13.5px',
+              color: 'var(--theme-text)',
+              lineHeight: '1.55'
+            }}>
+              <strong>⚠️ Avertissement & Modalité d'accès aux résultats complets :</strong><br />
+              Seul un résumé de votre niveau d'évaluation est présenté en ligne. Les résultats complets et chiffrés, ainsi que la feuille de route d'ingénierie personnalisée, seront envoyés par nos experts après vérification de l'existence et de l'immatriculation de votre entreprise.
+            </div>
+
             <div className="diag-recommendations">
-              <h4 style={{ margin: '0 0 14px', fontSize: '20px', color: 'var(--theme-text)' }}>
-                Recommandations préconisées par SEnergyS Africa :
+              <h4 style={{ margin: '0 0 14px', fontSize: '18px', color: 'var(--theme-text)' }}>
+                Axes prioritaires détectés pour votre site :
               </h4>
               <ul className="diag-rec-list">
                 <li>
@@ -231,7 +249,7 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
                 <li>
                   <CheckCircle2 size={18} color="var(--color-green-mid)" />
                   <span>
-                    <strong>Audit d'utilités thermiques :</strong> Traitement des déperditions de vapeur, récupération de chaleur sur fumées et calorifugeage.
+                    <strong>Audit d'utilités & Management ISO 50001 :</strong> Traitement des déperditions, récupération de chaleur sur fumées et structuration d'un plan de comptage.
                   </span>
                 </li>
                 <li>
@@ -257,34 +275,59 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
                 className="btn-pill btn-pill-orange"
                 onClick={() => setStep(3)}
               >
-                Demander un accompagnement dédié <ChevronRight size={18} />
+                Valider mon entreprise & recevoir le rapport complet <ChevronRight size={18} />
               </button>
             </div>
           </div>
         )}
 
-        {/* ================= ÉTAPE 3 : DEMANDE D'ACCOMPAGNEMENT ================= */}
+        {/* ================= ÉTAPE 3 : VÉRIFICATION D'ENTREPRISE & RAPPORT COMPLET ================= */}
         {step === 3 && (
           <div className="diag-step-content">
             {isSubmitted ? (
               <div style={{ textAlign: 'center', padding: '40px 20px' }}>
                 <CheckCircle2 size={54} color="var(--color-green-mid)" style={{ margin: '0 auto 16px' }} />
                 <h3 style={{ fontSize: '28px', color: 'var(--theme-text)', marginBottom: '8px' }}>
-                  Demande d'accompagnement transmise !
+                  Demande de rapport complet transmise !
                 </h3>
-                <p style={{ fontSize: '16px', color: 'var(--theme-text-muted)' }}>
-                  Nos ingénieurs énergéticiens ont bien reçu vos données et prendront contact sous 24h ouvrées.
+                <p style={{ fontSize: '15px', color: 'var(--theme-text-muted)', lineHeight: '1.6' }}>
+                  Notre équipe va procéder à la vérification de l'immatriculation de votre entreprise (NINEA/RCCM). Le rapport complet et personnalisé vous sera transmis par email sous 24h à 48h.
                 </p>
               </div>
             ) : (
               <form onSubmit={handleSubmitAccompaniment}>
-                <p style={{ margin: '0 0 20px', color: 'var(--theme-text-muted)', fontSize: '15px' }}>
-                  Renseignez vos coordonnées professionnelles pour recevoir l'analyse détaillée et convenir d'un échange avec nos experts.
+                <p style={{ margin: '0 0 20px', color: 'var(--theme-text-muted)', fontSize: '14.5px', lineHeight: '1.5' }}>
+                  Renseignez les coordonnées de votre organisation. Le rapport technique exhaustif vous sera expédié dès vérification de l'immatriculation légale de l'entreprise.
                 </p>
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Nom & Prénom *</label>
+                    <label>Entreprise / Raison sociale *</label>
+                    <input
+                      type="text"
+                      name="company"
+                      required
+                      placeholder="Nom officiel de l'entreprise"
+                      value={contactData.company}
+                      onChange={handleContactChange}
+                    />
+                  </div>
+                  <div className="form-group">
+                    <label>N° NINEA ou RCCM *</label>
+                    <input
+                      type="text"
+                      name="nineaRccm"
+                      required
+                      placeholder="NINEA / RCCM d'immatriculation"
+                      value={contactData.nineaRccm}
+                      onChange={handleContactChange}
+                    />
+                  </div>
+                </div>
+
+                <div className="form-row">
+                  <div className="form-group">
+                    <label>Nom & Prénom du déclarant *</label>
                     <input
                       type="text"
                       name="name"
@@ -295,7 +338,7 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
                     />
                   </div>
                   <div className="form-group">
-                    <label>Email professionnel *</label>
+                    <label>Email professionnel de réception *</label>
                     <input
                       type="email"
                       name="email"
@@ -309,24 +352,13 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
 
                 <div className="form-row">
                   <div className="form-group">
-                    <label>Téléphone / WhatsApp *</label>
+                    <label>Téléphone / WhatsApp professionnel *</label>
                     <input
                       type="tel"
                       name="phone"
                       required
                       placeholder="+221 77 000 00 00"
                       value={contactData.phone}
-                      onChange={handleContactChange}
-                    />
-                  </div>
-                  <div className="form-group">
-                    <label>Entreprise / Entité *</label>
-                    <input
-                      type="text"
-                      name="company"
-                      required
-                      placeholder="Nom de l'entreprise"
-                      value={contactData.company}
                       onChange={handleContactChange}
                     />
                   </div>
@@ -346,7 +378,7 @@ export default function AutoDiagnosticModal({ isOpen, onClose }) {
                     className="btn-pill btn-pill-orange"
                     disabled={submitting}
                   >
-                    {submitting ? 'Transmission...' : <><Send size={16} /> Valider ma demande d'accompagnement</>}
+                    {submitting ? 'Vérification en cours...' : <><Send size={16} /> Valider mon entreprise & Recevoir le rapport complet</>}
                   </button>
                 </div>
               </form>

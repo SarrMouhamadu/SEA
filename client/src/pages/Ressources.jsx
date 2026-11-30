@@ -38,39 +38,39 @@ const defaultNewsList = [
 const publicationsList = [
   {
     id: 1,
+    title: "Stratégie Nationale d'Industrialisation Verte (SNIV)",
+    type: "rapports",
+    typeLabel: "Stratégie Nationale",
+    date: "2026",
+    pages: "Rapport officiel",
+    desc: "Stratégie quinquennale de développement de l'industrie verte au Sénégal, élaborée pour le Bureau de Mise à Niveau (BMN) et le Ministère du Commerce et de l'Industrie : diagnostic environnemental, identification des filières vertes porteuses, taxonomie verte et plan d'investissement opérationnel."
+  },
+  {
+    id: 2,
+    title: "Stratégie de Développement et Gestion des Éco-Parcs Industriels Durables (Ecopark)",
+    type: "etudes",
+    typeLabel: "Stratégie & Feuille de Route",
+    date: "En collaboration avec EY",
+    pages: "Étude directrice",
+    desc: "Stratégie directrice pour la conception, l'aménagement et la gestion des parcs industriels durables au Sénégal, réalisée avec Ernst & Young (EY) et l'ONUDI en appui institutionnel à l'AEME et l'APROSI."
+  },
+  {
+    id: 3,
     title: "Guide Pratique : Décarbonation & Efficacité Énergétique dans l'Industrie",
     type: "etudes",
-    typeLabel: "Étude sectorielle",
+    typeLabel: "Guide sectoriel",
     date: "Septembre 2026",
     pages: "36 pages",
     desc: "Méthodologie opérationnelle pour structurer un plan de réduction d'énergie thermique et électrique dans les unités manufacturières et agroalimentaires."
   },
   {
-    id: 2,
-    title: "Rapport d'Impact : Structuration de Lignes Vertes & Taxonomies Climat en Zone UEMOA",
-    type: "rapports",
-    typeLabel: "Rapport d'impact",
-    date: "Juillet 2026",
-    pages: "48 pages",
-    desc: "Analyse des critères ESG, du screening environnemental et des opportunités de refinancement vert auprès des bailleurs internationaux (GCF, AFD, BAD)."
-  },
-  {
-    id: 3,
+    id: 4,
     title: "Systèmes de Management de l'Énergie (ISO 50001) : Facteurs Clés de Succès",
     type: "articles",
     typeLabel: "Article technique",
     date: "Août 2026",
     pages: "12 pages",
-    desc: "Retour d'expérience sur la digitalisation des plans de comptage et l'engagement contractuel sur les résultats d'économies d'énergie."
-  },
-  {
-    id: 4,
-    title: "Feuille de Route pour la Transition Énergétique des Zones Économiques Spéciales",
-    type: "etudes",
-    typeLabel: "Étude sectorielle",
-    date: "Mai 2026",
-    pages: "52 pages",
-    desc: "Cadre réglementaire, intégration solaire photovoltaïque et mutualisation des utilités pour des éco-parcs industriels résilients."
+    desc: "Retour d'expérience sur la digitalisation des plans de comptage, la conformité aux exigences ISO 50001 et l'engagement contractuel sur les résultats."
   }
 ];
 

@@ -11,8 +11,7 @@ const EXPERTISES = [
   { num: '01', title: 'Énergie durable',         img: '/assets/claude/expertise-energie-durable.jpg',       pos: '50% 70%' },
   { num: '02', title: 'Production propre',        img: '/assets/claude/expertise-production-propre.jpg',    pos: '60% 50%' },
   { num: '03', title: 'Finance climat & ESG',     img: '/assets/claude/expertise-finance-esg.jpg',          pos: '50% 50%' },
-  { num: '04', title: 'Stratégies & Politiques',  img: '/assets/claude/blog-ecoparcs.jpg',                  pos: '50% 50%' },
-  { num: '05', title: 'Formation & Innovation',   img: '/assets/claude/expertise-formation-innovation.jpg', pos: '30% 50%' },
+  { num: '04', title: 'Formation & Innovation',   img: '/assets/claude/expertise-formation-innovation.jpg', pos: '30% 50%' },
 ];
 
 function ExpertiseCarousel() {
@@ -263,7 +262,7 @@ export default function Home() {
 
           <div style={{ textAlign: 'center', marginTop: '36px' }}>
             <Link to="/services" className="btn btn-primary" style={{ padding: '14px 28px' }}>
-              Découvrir en détail nos 6 pôles d'expertise <ArrowRight size={18} />
+              Découvrir en détail nos 4 domaines d'expertise <ArrowRight size={18} />
             </Link>
           </div>
         </div>
@@ -277,14 +276,8 @@ export default function Home() {
               <div className="kpi-icon-box">
                 <Award size={26} color="var(--color-orange)" />
               </div>
-              <div className="kpi-val">
-                <AnimatedCounter
-                  start={0}
-                  end={2015}
-                  prefix="Depuis "
-                  duration={3200}
-                  trigger={kpiVisible}
-                />
+              <div className="kpi-val" style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--color-dark-green)', fontWeight: 700 }}>
+                Depuis 2015
               </div>
               <p className="kpi-desc">Société d'ingénierie et de conseil en développement durable</p>
             </div>
@@ -293,51 +286,30 @@ export default function Home() {
               <div className="kpi-icon-box">
                 <TrendingDown size={26} color="#3F7A5A" />
               </div>
-              <div className="kpi-val">
-                <AnimatedCounter
-                  start={0}
-                  end={25}
-                  prefix="Jusqu'à -"
-                  suffix="%"
-                  duration={3200}
-                  trigger={kpiVisible}
-                />
+              <div className="kpi-val" style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--color-dark-green)', fontWeight: 700 }}>
+                Toute l'Afrique
               </div>
-              <p className="kpi-desc">De réduction immédiate sur la facture</p>
+              <p className="kpi-desc">Interventions et missions d'ingénierie sur l'ensemble du continent</p>
             </div>
 
             <div className="kpi-card">
               <div className="kpi-icon-box">
                 <Gauge size={26} color="var(--color-gold)" />
               </div>
-              <div className="kpi-val">
-                <AnimatedCounter
-                  start={0}
-                  end={95}
-                  prefix="> "
-                  suffix="%"
-                  duration={3200}
-                  trigger={kpiVisible}
-                />
+              <div className="kpi-val" style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--color-dark-green)', fontWeight: 700 }}>
+                ISO 50001
               </div>
-              <p className="kpi-desc">D'objectifs énergétiques et climatiques contractuellement atteints</p>
+              <p className="kpi-desc">Systèmes de management de l'énergie & décarbonation certifiée</p>
             </div>
 
             <div className="kpi-card">
               <div className="kpi-icon-box">
                 <ShieldCheck size={26} color="#123B2E" />
               </div>
-              <div className="kpi-val">
-                <AnimatedCounter
-                  start={0}
-                  end={50}
-                  prefix="+"
-                  suffix=" projets"
-                  duration={3200}
-                  trigger={kpiVisible}
-                />
+              <div className="kpi-val" style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--color-dark-green)', fontWeight: 700 }}>
+                Résultats Garantis
               </div>
-              <p className="kpi-desc">Audits certifiés ISO 50001 & financements verts structurés</p>
+              <p className="kpi-desc">Engagement contractuel sur les performances énergétiques mesurées</p>
             </div>
           </div>
         </div>
@@ -352,7 +324,7 @@ export default function Home() {
                 Évaluez vos gains énergétiques en 3 étapes
               </h2>
               <p className="autodiag-text">
-                Obtenez une première estimation personnalisée de vos économies potentielles (jusqu'à 25% de consommation en moins) et identifiez les leviers de décarbonation adaptés à votre site industriel.
+                Obtenez une première estimation personnalisée de vos économies potentielles et identifiez les leviers de décarbonation adaptés à votre site industriel.
               </p>
               <div className="autodiag-steps-summary">
                 <div className="mini-step">
@@ -390,7 +362,7 @@ export default function Home() {
             Nos partenaires
           </h2>
 
-          <h3 className="partners-subheading">Partenaires techniques</h3>
+          <h3 className="partners-subheading">Partenaires techniques & stratégiques</h3>
           <div className="partners-cat-grid">
             <div className="partner-box">
               <div className="partner-box-header">
@@ -419,17 +391,9 @@ export default function Home() {
             <div className="partner-box">
               <div className="partner-box-header">
                 <i style={{ width: 12, height: 12, borderRadius: '50%', background: '#3F7A5A' }}></i>
-                <b style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>Énergie</b>
+                <b style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>Maintenance</b>
               </div>
               <div className="lg" role="img" aria-label="Logo HOUDATECH" style={{ backgroundPosition: '44.444% 0' }}></div>
-            </div>
-
-            <div className="partner-box">
-              <div className="partner-box-header">
-                <i style={{ width: 12, height: 12, borderRadius: '50%', background: '#F2C88B' }}></i>
-                <b style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>Finance d'entreprise</b>
-              </div>
-              <div className="lg" role="img" aria-label="Logo FINEKIP" style={{ backgroundPosition: '55.556% 0' }}></div>
             </div>
 
             <div className="partner-box">
@@ -443,7 +407,7 @@ export default function Home() {
             <div className="partner-box">
               <div className="partner-box-header">
                 <i style={{ width: 12, height: 12, borderRadius: '50%', background: '#E8712B' }}></i>
-                <b style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>Projets & Équipements</b>
+                <b style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>Entrepreneuriat</b>
               </div>
               <div className="lg" role="img" aria-label="Logo RDE" style={{ backgroundPosition: '66.667% 0' }}></div>
             </div>
@@ -458,14 +422,14 @@ export default function Home() {
 
             <div className="partner-box">
               <div className="partner-box-header">
-                <i style={{ width: 12, height: 12, borderRadius: '50%', background: '#E8712B' }}></i>
-                <b style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>Projets & Équipements</b>
+                <i style={{ width: 12, height: 12, borderRadius: '50%', background: '#123B2E' }}></i>
+                <b style={{ fontFamily: 'var(--font-display)', fontSize: 22 }}>Industrialisation</b>
               </div>
               <div className="lt">APROSI</div>
             </div>
           </div>
 
-          <h3 className="partners-subheading">Clients, Bailleurs, Universités & Partenaires Institutionnels</h3>
+          <h3 className="partners-subheading">Clients & Références Industrielles</h3>
           <PartnerCarousel />
         </div>
       </section>

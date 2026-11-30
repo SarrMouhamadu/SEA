@@ -18,6 +18,7 @@ import {
   GraduationCap,
   Briefcase,
   Smartphone,
+  Building2,
   Volume2,
   VolumeX
 } from 'lucide-react';
@@ -25,33 +26,23 @@ import { playMicroClick, playSoftConfirm } from '../utils/soundEffects';
 
 const internalExpertises = [
   {
-    title: "Ingénierie Énergie & Environnement",
-    desc: "Audit, diagnostic instrumenté, conception et dimensionnement de systèmes EnR.",
+    title: "Énergie Durable",
+    desc: "Audits énergétiques instrumentés, conception et intégration de systèmes solaires et EnR, décarbonation.",
     icon: Zap
   },
   {
-    title: "Conseil Stratégique Développement Durable",
-    desc: "RSE, production propre, plans de décarbonation et mise à niveau environnementale.",
+    title: "Production Propre",
+    desc: "Optimisation de la combustion industrielle, utilités thermiques (vapeur, froid), mise à niveau environnementale.",
     icon: Flame
   },
   {
-    title: "Finance Climatique & Marchés Carbone",
-    desc: "Accès aux fonds climat, MRV, taxonomie verte et structuration de projets verts.",
+    title: "Finance Climat & ESG",
+    desc: "Mobilisation des fonds climat, taxonomies vertes, mécanismes MRV et structuration de projets éligibles.",
     icon: TrendingUp
   },
   {
-    title: "Management de Projet et AMO",
-    desc: "Pilotage technique, coordination, assistance à maîtrise d'ouvrage et suivi de performance.",
-    icon: Briefcase
-  },
-  {
-    title: "Innovation et Outils Digitaux",
-    desc: "e-audit, e-learning, digitalisation des Systèmes de Management de l'Énergie (ISO 50001).",
-    icon: Smartphone
-  },
-  {
-    title: "Formation & Renforcement des Capacités",
-    desc: "Programmes sur-mesure, transfert de compétences techniques et certifiantes.",
+    title: "Formation & Innovation",
+    desc: "Outils digitaux e-audit, e-learning, digitalisation ISO 50001 et cycles de formation certifiants.",
     icon: GraduationCap
   }
 ];
@@ -199,19 +190,19 @@ export default function About() {
           </div>
         </div>
 
-        {/* 2. Les 6 Pôles d'Expertise Interne */}
+        {/* 2. Les 4 Domaines d'Expertise */}
         <div style={{ marginBottom: '80px' }}>
           <div className="motion-reveal" style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <span className="badge">Savoir-faire Multidisciplinaire</span>
+            <span className="badge">Savoir-faire d'Excellence</span>
             <h2 style={{ fontSize: '2rem', marginTop: '12px', color: 'var(--theme-text)' }}>
-              Expertise Interne
+              Nos 4 Domaines d'Expertise
             </h2>
             <p style={{ color: 'var(--theme-text-muted)', maxWidth: '640px', margin: '8px auto 0' }}>
-              Une équipe d'ingénieurs et de consultants chevronnés couvrant l'ensemble de la chaîne de valeur du développement durable.
+              Une équipe d'ingénieurs et d'experts chevronnés couvrant l'ensemble de la chaîne de valeur de la performance durable.
             </p>
           </div>
 
-          <div className="grid-3">
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: '24px' }}>
             {internalExpertises.map((exp, idx) => {
               const IconComp = exp.icon;
               return (
@@ -347,7 +338,7 @@ export default function About() {
             </div>
             <h3 style={{ color: 'var(--theme-text)' }}>Notre Vision</h3>
             <p style={{ color: 'var(--theme-text-muted)', marginTop: '12px', lineHeight: '1.6' }}>
-              Être le partenaire de référence en Afrique pour l'ingénierie durable, la transition énergétique et les solutions industrielles propres de haute performance.
+              Être le partenaire de référence sur toute l'Afrique pour l'ingénierie durable, la transition énergétique et les solutions industrielles propres de haute performance.
             </p>
           </div>
 
@@ -399,27 +390,78 @@ export default function About() {
           </div>
         </div>
 
-        {/* 6. Partenaires */}
-        <div id="partenaires" className="card card-interactive motion-reveal" style={{ background: 'var(--theme-surface-alt)', borderColor: 'var(--theme-border)', padding: '40px', scrollMarginTop: '100px' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
-            <Handshake size={24} color="var(--color-orange)" />
-            <span style={{ fontWeight: 700, color: 'var(--color-orange)', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '13px' }}>
-              Écosystème Partenaires
-            </span>
+        {/* 6. Partenaires & Clients (Distinction claire) */}
+        <div id="partenaires" style={{ scrollMarginTop: '100px' }}>
+          {/* Bloc 6.A : Partenaires Techniques & Institutionnels */}
+          <div className="card card-interactive motion-reveal" style={{ background: 'var(--theme-surface-alt)', borderColor: 'var(--theme-border)', padding: '40px', marginBottom: '32px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+              <Handshake size={24} color="var(--color-orange)" />
+              <span style={{ fontWeight: 700, color: 'var(--color-orange)', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '13px' }}>
+                Partenaires Techniques, Institutionnels & Académiques
+              </span>
+            </div>
+            <h3 style={{ fontSize: '1.6rem', color: 'var(--theme-text)', marginBottom: '14px' }}>
+              Nos Partenaires de Coopération & d'Expertise
+            </h3>
+            <p style={{ color: 'var(--theme-text-muted)', lineHeight: '1.6', marginBottom: '24px', maxWidth: '720px' }}>
+              SEnergyS Africa s'appuie sur des alliances stratégiques avec des partenaires spécialisés pour concevoir et déployer des solutions de haut niveau sur toute l'Afrique. Nous collaborons étroitement avec les institutions publiques, les universités et les centres de recherche, ainsi que les bailleurs internationaux de référence (GIZ, AFD, GCF).
+            </p>
+
+            {/* Rôles spécifiques des partenaires clés */}
+            <div className="grid-3" style={{ gap: '16px', marginBottom: '28px' }}>
+              <div className="card" style={{ padding: '20px', background: 'var(--theme-surface)', border: '1px solid var(--theme-border)' }}>
+                <span className="badge" style={{ background: 'rgba(18, 59, 46, 0.1)', color: 'var(--color-dark-green)', marginBottom: '8px' }}>Industrialisation</span>
+                <h4 style={{ margin: '4px 0 6px', fontSize: '1.1rem', color: 'var(--theme-text)' }}>APROSI</h4>
+                <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--theme-text-muted)', lineHeight: '1.5' }}>
+                  Partenaire clé intervenant sur l'<strong>industrialisation</strong>, l'aménagement des plateformes industrielles durables et les éco-parcs.
+                </p>
+              </div>
+
+              <div className="card" style={{ padding: '20px', background: 'var(--theme-surface)', border: '1px solid var(--theme-border)' }}>
+                <span className="badge" style={{ background: 'rgba(232, 113, 43, 0.1)', color: 'var(--color-orange)', marginBottom: '8px' }}>Maintenance</span>
+                <h4 style={{ margin: '4px 0 6px', fontSize: '1.1rem', color: 'var(--theme-text)' }}>HOUDATECH</h4>
+                <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--theme-text-muted)', lineHeight: '1.5' }}>
+                  Partenaire spécialisé intervenant en <strong>maintenance</strong> industrielle, utilités thermiques et optimisation de la combustion.
+                </p>
+              </div>
+
+              <div className="card" style={{ padding: '20px', background: 'var(--theme-surface)', border: '1px solid var(--theme-border)' }}>
+                <span className="badge" style={{ background: 'rgba(242, 200, 139, 0.2)', color: '#8a5e1e', marginBottom: '8px' }}>Entrepreneuriat</span>
+                <h4 style={{ margin: '4px 0 6px', fontSize: '1.1rem', color: 'var(--theme-text)' }}>RDE</h4>
+                <p style={{ margin: 0, fontSize: '13.5px', color: 'var(--theme-text-muted)', lineHeight: '1.5' }}>
+                  Partenaire d'accompagnement intervenant en <strong>entrepreneuriat</strong>, incubation et structuration de projets d'entreprises.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              to="/contact"
+              className="btn btn-secondary btn-sm"
+              onMouseEnter={() => playMicroClick(soundEnabled)}
+              onClick={() => playSoftConfirm(soundEnabled)}
+            >
+              Initier un partenariat stratégique <ArrowRight size={14} />
+            </Link>
           </div>
-          <p style={{ color: 'var(--theme-text-muted)', lineHeight: '1.6', marginBottom: '20px', maxWidth: '680px' }}>
-            Nous collaborons étroitement avec les bailleurs internationaux (GIZ, AFD, UE, GCF), les universités et grandes institutions de formation et de recherche (UCAD, écoles d'ingénieurs), les ministères, agences étatiques et équipementiers industriels majeurs.
-          </p>
-          <Link
-            to="/contact"
-            className="btn btn-secondary btn-sm"
-            onMouseEnter={() => playMicroClick(soundEnabled)}
-            onClick={() => playSoftConfirm(soundEnabled)}
-          >
-            Devenir partenaire ou nous rejoindre <ArrowRight size={14} />
-          </Link>
-          <div style={{ marginTop: '36px', paddingTop: '28px', borderTop: '1px solid var(--theme-border)' }}>
-            <PartnerCarousel />
+
+          {/* Bloc 6.B : Clients & Références Industrielles */}
+          <div className="card card-interactive motion-reveal" style={{ background: 'var(--theme-surface-alt)', borderColor: 'var(--theme-border)', padding: '40px' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '12px' }}>
+              <Building2 size={24} color="var(--color-green-mid)" />
+              <span style={{ fontWeight: 700, color: 'var(--color-green-mid)', textTransform: 'uppercase', letterSpacing: '1px', fontSize: '13px' }}>
+                Clients & Références Industrielles
+              </span>
+            </div>
+            <h3 style={{ fontSize: '1.6rem', color: 'var(--theme-text)', marginBottom: '14px' }}>
+              Ils Nous Font Confiance Pour Leurs Projets
+            </h3>
+            <p style={{ color: 'var(--theme-text-muted)', lineHeight: '1.6', marginBottom: '20px', maxWidth: '720px' }}>
+              Grandes entreprises manufacturières, cimenteries (SOCOCIM), leaders du secteur agroalimentaire (notamment SUNU et NMA Sanders), compagnies minières (GCO), institutions financières et collectivités publiques (Villes de Dakar et de Pikine) font appel à SEnergyS Africa pour leurs audits certifiés ISO 50001, leurs investissements solaires et leur transition bas-carbone.
+            </p>
+
+            <div style={{ marginTop: '30px', paddingTop: '24px', borderTop: '1px solid var(--theme-border)' }}>
+              <PartnerCarousel />
+            </div>
           </div>
         </div>
       </div>

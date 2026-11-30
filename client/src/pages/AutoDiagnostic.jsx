@@ -19,6 +19,7 @@ import {
   Sliders,
   HelpCircle,
   Lightbulb,
+  ShieldCheck,
   MapPin
 } from 'lucide-react';
 import { 
@@ -86,13 +87,14 @@ export default function AutoDiagnostic() {
     }
   });
 
-  // Demande de contact
+  // Demande de contact & vérification d'entreprise
   const [contactForm, setContactForm] = useState({
     nom: '',
     email: '',
     telephone: '',
     fonction: '',
     nomEntreprise: '',
+    nineaRccm: '',
     recontact: 'Oui',
     theme: '',
     echeance: '',
@@ -108,7 +110,8 @@ export default function AutoDiagnostic() {
       email: prev.email || profil.email || '',
       telephone: prev.telephone || profil.telephone || '',
       fonction: prev.fonction || profil.fonction || '',
-      nomEntreprise: prev.nomEntreprise || profil.raisonSociale || ''
+      nomEntreprise: prev.nomEntreprise || profil.raisonSociale || '',
+      nineaRccm: prev.nineaRccm || profil.nineaRccm || ''
     }));
   }, [profil]);
 
@@ -202,21 +205,21 @@ export default function AutoDiagnostic() {
       email: finalEmail,
       phone: finalTel,
       company: finalEntreprise,
-      subject: `[AUTODIAGNOSTIC] Score ${finalScore}/100 - ${finalEntreprise}`,
-      message: `RÉSULTATS DE L'AUTODIAGNOSTIC :
+      subject: `[AUTODIAGNOSTIC & VÉRIFICATION] Score ${finalScore}/100 - ${finalEntreprise}`,
+      message: `RÉSUMÉ DE L'AUTODIAGNOSTIC & DEMANDE DE RAPPORT COMPLET :
 Score Global : ${finalScore}/100 (${finalNiveau})
 Entreprise : ${finalEntreprise}
+Immatriculation (NINEA / RCCM) : ${contactForm.nineaRccm || profil.nineaRccm || 'Non renseigné'}
 Secteur : ${finalSecteur}
 Contact : ${finalNom} (${finalFonction || 'Responsable'})
 Email : ${finalEmail}
 Téléphone : ${finalTel}
 Facture énergétique : ${finalFacture}
 
-DEMANDE D'ÉCHANGE :
-Recontact souhaité : ${contactForm.recontact}
-Thème prioritaire : ${contactForm.theme || diagnosticResults.priorites?.[0]?.title || 'Efficacité globale'}
-Échéance / Contrainte : ${contactForm.echeance || 'Non précisée'}
-Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
+DEMANDE DU RAPPORT D'INGÉNIERIE COMPLET :
+Vérification d'entreprise demandée pour l'envoi du dossier d'audit détaillé.
+Priorité détectée : ${contactForm.theme || diagnosticResults.priorites?.[0]?.title || 'Efficacité globale'}
+Précisions / Attentes : ${contactForm.message || 'Aucun commentaire'}`
     };
 
     try {
@@ -230,13 +233,15 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
             email: finalEmail,
             telephone: finalTel,
             fonction: finalFonction,
-            recontact: contactForm.recontact,
+            recontact: 'Oui',
+            nineaRccm: contactForm.nineaRccm || profil.nineaRccm || '',
             theme: contactForm.theme || diagnosticResults.priorites?.[0]?.title || 'Efficacité globale',
             echeance: contactForm.echeance || '',
             commentaire: contactForm.message || ''
           },
           generalInfo: {
             nomEntreprise: finalEntreprise,
+            nineaRccm: contactForm.nineaRccm || profil.nineaRccm || '',
             secteurActivite: finalSecteur,
             pays: profil.pays || 'Sénégal',
             region: profil.ville || '',
@@ -267,7 +272,7 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
         setContactStatus({
           loading: false,
           success: true,
-          message: "Votre autodiagnostic et vos coordonnées ont été transmis avec succès. Notre équipe prendra contact avec vous dans les plus brefs délais."
+          message: "Votre demande de rapport complet a été transmise avec succès. Après vérification de l'existence et de l'immatriculation de votre entreprise par nos experts, votre dossier technique complet et votre feuille de route d'ingénierie vous seront envoyés par e-mail sous 24h à 48h."
         });
       } else {
         setContactStatus({
@@ -351,6 +356,21 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
                 <h3>Priorités d'action</h3>
                 <p>Identification automatique de vos 3 chantiers prioritaires et de vos opportunités.</p>
               </div>
+            </div>
+
+            {/* Disclaimer & Modalité d'accès aux résultats */}
+            <div style={{
+              background: 'rgba(232, 113, 43, 0.08)',
+              border: '1px solid rgba(232, 113, 43, 0.25)',
+              borderRadius: '12px',
+              padding: '16px 20px',
+              margin: '24px 0',
+              fontSize: '13.5px',
+              color: 'var(--theme-text)',
+              lineHeight: '1.6'
+            }}>
+              <strong>⚠️ Avertissement & Conditions de restitution :</strong><br />
+              Cet outil d'autoévaluation préliminaire est réservé aux acteurs professionnels et industriels. À l'issue du questionnaire, <strong>seul un résumé du résultat sera affiché en ligne</strong>. Pour des impératifs de confidentialité et de rigueur méthodologique, <strong>les résultats complets et détaillés seront envoyés après vérification de l'existence légale de l'entreprise</strong> par les ingénieurs de SEnergyS Africa.
             </div>
 
             <div className="autodiag-footer-nav" style={{ borderTop: 'none', paddingTop: 0 }}>
@@ -795,15 +815,35 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
         })()}
 
         {/* ========================================================================= */}
-        {/* ÉCRAN RÉSULTATS : HUB UNIFIÉ & AÉRÉ (NON SATURÉ)                          */}
+        {/* ÉCRAN RÉSULTATS : RÉSUMÉ EN LIGNE & VÉRIFICATION D'ENTREPRISE             */}
         {/* ========================================================================= */}
         {currentStep >= 9 && (
           <div className="autodiag-page-card autodiag-fade-in">
-            <div className="autodiag-badge-category">Partie C — Restitution & Résultats</div>
-            <h2 className="autodiag-title-screen">Bilan d'Impact & Chantiers de Performance</h2>
+            <div className="autodiag-badge-category">Partie C — Restitution & Résumé en Ligne</div>
+            <h2 className="autodiag-title-screen">Synthèse Préliminaire de votre Diagnostic</h2>
             <p className="autodiag-subtext">
-              Synthèse analytique et priorités d'ingénierie calculées à partir de vos déclarations et réponses aux 6 modules.
+              Aperçu macro de maturité énergétique et environnementale calculé à partir de vos déclarations.
             </p>
+
+            {/* AVERTISSEMENT & DISCLAIMER OBLIGATOIRE */}
+            <div className="autodiag-disclaimer" style={{ 
+              borderLeft: '4px solid #f97316', 
+              background: 'rgba(249, 115, 22, 0.08)', 
+              padding: '16px 20px', 
+              borderRadius: '8px',
+              marginBottom: '24px'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
+                <AlertTriangle size={24} className="text-orange flex-shrink-0" style={{ marginTop: '2px' }} />
+                <div style={{ fontSize: '0.92rem', lineHeight: '1.5', color: 'var(--theme-text)' }}>
+                  <strong>Avertissement & Procédure de délivrance :</strong>
+                  <p style={{ margin: '6px 0 0 0' }}>
+                    Ce diagnostic en ligne fournit une pré-évaluation indicative. Conformément aux standards de rigueur de SEnergyS Africa, <strong>seul ce résumé macro est affiché en ligne</strong>. 
+                    Le <strong>rapport technique complet</strong> (audit exhaustif des 6 axes, modélisation des flux, quantification financière et plan d'actions certifié) est <strong>transmis sous 24h à 48h après vérification de l'existence légale de l'entreprise (NINEA / RCCM)</strong>.
+                  </p>
+                </div>
+              </div>
+            </div>
 
             {/* Score Global Hero */}
             <div className="autodiag-hero-score">
@@ -825,306 +865,188 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
               </div>
             </div>
 
-            {/* 4 Indicateurs Clés Dynamiques */}
-            <div className="autodiag-kpi-grid">
+            {/* 3 Indicateurs Clés Macro : Résumé en ligne */}
+            <div className="autodiag-kpi-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))' }}>
               <div className="autodiag-kpi-card">
-                <div className="autodiag-kpi-label">Émissions Scope 1</div>
+                <div className="autodiag-kpi-label">Maturité Globale</div>
                 <div className="autodiag-kpi-value">
-                  {diagnosticResults.indicateurs.scope1.toLocaleString('fr-FR')} <span className="unit">tCO₂e/an</span>
+                  {diagnosticResults.scoreGlobal} <span className="unit">/ 100</span>
                 </div>
-                <div className="autodiag-kpi-sub">Combustibles directs</div>
+                <div className="autodiag-kpi-sub">
+                  Niveau {diagnosticResults.niveauGlobal.niveau}
+                </div>
               </div>
 
               <div className="autodiag-kpi-card">
-                <div className="autodiag-kpi-label">Émissions Scope 2</div>
-                <div className="autodiag-kpi-value">
-                  {diagnosticResults.indicateurs.scope2.toLocaleString('fr-FR')} <span className="unit">tCO₂e/an</span>
+                <div className="autodiag-kpi-label">Chantier Clé Identifié</div>
+                <div className="autodiag-kpi-value" style={{ fontSize: '1.05rem', lineHeight: '1.3' }}>
+                  {diagnosticResults.priorites[0]?.title || 'Efficacité globale'}
                 </div>
-                <div className="autodiag-kpi-sub">Électricité réseau (0,6 kg/kWh)</div>
-              </div>
-
-              <div className="autodiag-kpi-card">
-                <div className="autodiag-kpi-label">Facture Énergie</div>
-                <div className="autodiag-kpi-value">
-                  {Math.round(diagnosticResults.indicateurs.factureTotale / 1000000).toLocaleString('fr-FR')} <span className="unit">M FCFA</span>
+                <div className="autodiag-kpi-sub">
+                  Priorité d'optimisation n°1
                 </div>
-                <div className="autodiag-kpi-sub">Électricité + Combustibles</div>
               </div>
 
               <div className="autodiag-kpi-card highlight">
-                <div className="autodiag-kpi-label text-orange">Économies Estimées</div>
-                <div className="autodiag-kpi-value text-orange">
-                  {Math.round(diagnosticResults.indicateurs.economiesBas / 1000000).toLocaleString('fr-FR')} à {Math.round(diagnosticResults.indicateurs.economiesHaut / 1000000).toLocaleString('fr-FR')} <span className="unit">M</span>
+                <div className="autodiag-kpi-label text-orange">Potentiel d'Optimisation</div>
+                <div className="autodiag-kpi-value text-orange" style={{ fontSize: '1.25rem' }}>
+                  {Math.round(diagnosticResults.indicateurs.economiesBas / 1000000).toLocaleString('fr-FR')} à {Math.round(diagnosticResults.indicateurs.economiesHaut / 1000000).toLocaleString('fr-FR')} <span className="unit">M FCFA/an</span>
                 </div>
                 <div className="autodiag-kpi-sub text-orange">
-                  FCFA / an ({Math.round(diagnosticResults.indicateurs.tauxBas * 100)}% à {Math.round(diagnosticResults.indicateurs.tauxHaut * 100)}%)
+                  Gisement d'économies indicatif
                 </div>
               </div>
             </div>
 
-            <div className="autodiag-disclaimer">
-              ⚠️ <strong>Note méthodologique :</strong> Estimations indicatives fondées sur les facteurs d'émission GIEC 2006 et le mix électrique Senelec. Elles ne remplacent pas un audit énergétique approfondi ni un bilan carbone certifié.
-            </div>
-
-            {/* Onglets Intuitifs pour aérer la vue et éliminer toute saturation */}
-            <div className="autodiag-results-tabs" role="tablist">
-              <button
-                type="button"
-                className={`autodiag-results-tab ${resultsTab === 'priorites' ? 'active' : ''}`}
-                onClick={() => setResultsTab('priorites')}
-              >
-                <span>🎯 3 Chantiers Prioritaires</span>
-              </button>
-              <button
-                type="button"
-                className={`autodiag-results-tab ${resultsTab === 'dimensions' ? 'active' : ''}`}
-                onClick={() => setResultsTab('dimensions')}
-              >
-                <span>📊 Détail des 6 Dimensions</span>
-              </button>
-              <button
-                type="button"
-                className={`autodiag-results-tab ${resultsTab === 'alertes' ? 'active' : ''}`}
-                onClick={() => setResultsTab('alertes')}
-              >
-                <span>⚠️ Alertes Réglementaires</span>
-                {diagnosticResults.alerts.length > 0 && (
-                  <span className="tab-badge">{diagnosticResults.alerts.length}</span>
-                )}
-              </button>
-              <button
-                type="button"
-                className={`autodiag-results-tab ${resultsTab === 'contact' ? 'active' : ''}`}
-                onClick={() => setResultsTab('contact')}
-              >
-                <span>✉️ Accompagnement & Restitution</span>
-              </button>
-            </div>
-
-            {/* VUE 1 : 3 CHANTIERS PRIORITAIRES */}
-            {resultsTab === 'priorites' && (
-              <div className="autodiag-fade-in" style={{ marginTop: '12px' }}>
-                <h3 className="autodiag-section-title" style={{ marginBottom: '14px' }}>
-                  Vos 3 Chantiers Prioritaires Recommandés
+            {/* FORMULAIRE DE VÉRIFICATION DE L'ENTREPRISE & TRANSMISSION DU RAPPORT COMPLET */}
+            <div style={{
+              marginTop: '32px',
+              padding: '28px',
+              borderRadius: '12px',
+              border: '1px solid rgba(249, 115, 22, 0.3)',
+              background: 'var(--theme-surface-alt, #131b2e)'
+            }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: '8px' }}>
+                <ShieldCheck size={26} className="text-orange" />
+                <h3 className="autodiag-section-title" style={{ margin: 0 }}>
+                  Vérification d'Entreprise & Réception du Rapport Complet
                 </h3>
-                <div className="autodiag-priorities-grid">
-                  {diagnosticResults.priorites.map((p, idx) => (
-                    <div className="autodiag-priority-card" key={p.id}>
-                      <span className="priority-rank">PRIORITÉ {idx + 1} ({p.scorePct}%)</span>
-                      <h4>{p.title}</h4>
-                      <p className="priority-rec">{p.recommandation}</p>
-                      <div className="priority-service">
-                        <strong>Offre SEnergyS :</strong> {p.offreSE}
-                      </div>
-                    </div>
-                  ))}
-                </div>
               </div>
-            )}
+              <p className="autodiag-subtext" style={{ marginBottom: '20px' }}>
+                Pour préserver la confidentialité et la précision des données, le rapport exhaustif (analyse détaillée des 6 modules, plan d'action opérationnel et chiffrage des solutions) est délivré après vérification de l'existence de votre entreprise.
+              </p>
 
-            {/* VUE 2 : DÉTAIL DES 6 DIMENSIONS */}
-            {resultsTab === 'dimensions' && (
-              <div className="autodiag-fade-in" style={{ marginTop: '12px' }}>
-                <h3 className="autodiag-section-title" style={{ marginBottom: '14px' }}>
-                  Maturité par Dimension & Préconisations Techniques
-                </h3>
-                <div className="autodiag-dim-table">
-                  {diagnosticResults.moduleResults.map((mod) => (
-                    <div className="autodiag-dim-row" key={mod.id}>
-                      <div className="autodiag-dim-title">
-                        <strong>{mod.title}</strong>
-                        <div className="autodiag-dim-desc">{mod.recommandation}</div>
-                      </div>
-                      <div className="autodiag-dim-progress-wrap">
-                        <div className="autodiag-dim-progress-bar">
-                          <div className="autodiag-dim-progress-fill" style={{ width: `${mod.scorePct}%` }}></div>
-                        </div>
-                      </div>
-                      <div className="autodiag-dim-badge-box">
-                        <span className="autodiag-dim-pct">{mod.scorePct} %</span>
-                        <span className="autodiag-dim-level">{mod.niveau}</span>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {/* VUE 3 : ALERTES DE CONFORMITÉ & CLIMAT */}
-            {resultsTab === 'alertes' && (
-              <div className="autodiag-fade-in" style={{ marginTop: '12px' }}>
-                <h3 className="autodiag-section-title" style={{ marginBottom: '14px' }}>
-                  Alertes de Conformité & Opportunités Stratégiques
-                </h3>
-                {diagnosticResults.alerts.length > 0 ? (
-                  <div className="autodiag-alerts-stack">
-                    {diagnosticResults.alerts.map((alt, i) => (
-                      <div key={i} className={`autodiag-alert-box alert-${alt.type}`}>
-                        <AlertTriangle size={20} className="flex-shrink-0" />
-                        <div>
-                          <strong style={{ display: 'block', marginBottom: '2px' }}>{alt.title}</strong>
-                          <span>{alt.message}</span>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="autodiag-disclaimer" style={{ background: 'var(--theme-surface-alt)', padding: '20px', textAlign: 'center' }}>
-                    ✅ Aucune alerte critique détectée. Votre profil énergétique et vos paramètres actuels ne présentent pas de risque de non-conformité immédiat.
+              <form onSubmit={handleContactSubmit}>
+                {contactStatus.message && (
+                  <div className={`autodiag-status-banner ${contactStatus.success ? 'status-success' : 'status-error'}`} style={{ marginBottom: '20px' }}>
+                    {contactStatus.success ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}
+                    <span>{contactStatus.message}</span>
                   </div>
                 )}
-              </div>
-            )}
 
-            {/* VUE 4 : DEMANDE D'ACCOMPAGNEMENT */}
-            {resultsTab === 'contact' && (
-              <div className="autodiag-fade-in" style={{ marginTop: '12px' }}>
-                <h3 className="autodiag-section-title" style={{ marginBottom: '8px' }}>
-                  Échange avec un Expert & Concrétisation
-                </h3>
-                <p className="autodiag-subtext" style={{ marginBottom: '20px' }}>
-                  Conservez votre synthèse ou sollicitez l'expertise de SEnergyS Africa pour concrétiser vos réductions d'émissions et structurer vos démarches.
-                </p>
-
-                <form onSubmit={handleContactSubmit}>
-                  {contactStatus.message && (
-                    <div className={`autodiag-status-banner ${contactStatus.success ? 'status-success' : 'status-error'}`}>
-                      {contactStatus.success ? <CheckCircle2 size={18} /> : <AlertTriangle size={18} />}
-                      <span>{contactStatus.message}</span>
-                    </div>
-                  )}
-
-                  <div className="autodiag-form-grid">
-                    <div className="autodiag-field" style={{ gridColumn: '1 / -1' }}>
-                      <label>Souhaitez-vous être recontacté par SEnergyS Africa ?</label>
-                      <div style={{ display: 'flex', gap: '20px', marginTop: '6px' }}>
-                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                          <input
-                            type="radio"
-                            name="recontact"
-                            value="Oui"
-                            checked={contactForm.recontact === 'Oui'}
-                            onChange={(e) => setContactForm({ ...contactForm, recontact: e.target.value })}
-                          />
-                          <span>Oui, je souhaite échanger avec un expert</span>
-                        </label>
-                        <label style={{ display: 'inline-flex', alignItems: 'center', gap: '8px', cursor: 'pointer' }}>
-                          <input
-                            type="radio"
-                            name="recontact"
-                            value="Non"
-                            checked={contactForm.recontact === 'Non'}
-                            onChange={(e) => setContactForm({ ...contactForm, recontact: e.target.value })}
-                          />
-                          <span>Non, imprimer / sauvegarder uniquement le rapport</span>
-                        </label>
-                      </div>
-                    </div>
-
-                    {contactForm.recontact === 'Oui' && (
-                      <>
-                        <div className="autodiag-field">
-                          <label>Nom et Prénom <span className="req">*</span></label>
-                          <input
-                            type="text"
-                            name="nom"
-                            required
-                            value={contactForm.nom}
-                            onChange={(e) => setContactForm({ ...contactForm, nom: e.target.value })}
-                            placeholder="Ex : Moussa Diop"
-                          />
-                        </div>
-
-                        <div className="autodiag-field">
-                          <label>Email professionnel <span className="req">*</span></label>
-                          <input
-                            type="email"
-                            name="email"
-                            required
-                            value={contactForm.email}
-                            onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
-                            placeholder="m.diop@entreprise.sn"
-                          />
-                        </div>
-
-                        <div className="autodiag-field">
-                          <label>Téléphone / WhatsApp <span className="req">*</span></label>
-                          <input
-                            type="tel"
-                            name="telephone"
-                            required
-                            value={contactForm.telephone}
-                            onChange={(e) => setContactForm({ ...contactForm, telephone: e.target.value })}
-                            placeholder="+221 77 000 00 00"
-                          />
-                        </div>
-
-                        <div className="autodiag-field">
-                          <label>Entreprise / Raison sociale</label>
-                          <input
-                            type="text"
-                            name="nomEntreprise"
-                            value={contactForm.nomEntreprise}
-                            onChange={(e) => setContactForm({ ...contactForm, nomEntreprise: e.target.value })}
-                            placeholder="Ex : Société Agroalimentaire du Sénégal"
-                          />
-                        </div>
-
-                        <div className="autodiag-field">
-                          <label>Thème prioritaire d'échange</label>
-                          <select 
-                            name="theme" 
-                            value={contactForm.theme || diagnosticResults.priorites[0]?.title || ''} 
-                            onChange={(e) => setContactForm({ ...contactForm, theme: e.target.value })}
-                          >
-                            {MODULES_CONFIG.map(m => (
-                              <option key={m.id} value={m.title}>
-                                {m.title} {m.id === diagnosticResults.priorites[0]?.id ? '(Priorité n°1)' : ''}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-
-                        <div className="autodiag-field">
-                          <label>Échéance ou contrainte clé</label>
-                          <input
-                            type="text"
-                            name="echeance"
-                            value={contactForm.echeance}
-                            onChange={(e) => setContactForm({ ...contactForm, echeance: e.target.value })}
-                            placeholder="Ex : Exigence client UE fin 2026, audit 2027..."
-                          />
-                        </div>
-
-                        <div className="autodiag-field" style={{ gridColumn: '1 / -1' }}>
-                          <label>Commentaire ou besoin spécifique</label>
-                          <textarea
-                            rows="3"
-                            name="message"
-                            value={contactForm.message}
-                            onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
-                            placeholder="Précisez votre contexte ou vos attentes..."
-                          ></textarea>
-                        </div>
-                      </>
-                    )}
+                <div className="autodiag-form-grid">
+                  <div className="autodiag-field">
+                    <label>Entreprise / Raison sociale <span className="req">*</span></label>
+                    <input
+                      type="text"
+                      name="nomEntreprise"
+                      required
+                      value={contactForm.nomEntreprise}
+                      onChange={(e) => setContactForm({ ...contactForm, nomEntreprise: e.target.value })}
+                      placeholder="Ex : Société Industrielle d'Agroalimentaire"
+                    />
                   </div>
 
-                  <div className="autodiag-contact-box">
-                    <MapPin size={14} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '5px' }} />
-                    <strong>SEnergyS Africa :</strong> Cabinet d'ingénierie et de conseil en transition énergétique et durable • Diamniadio, Sénégal.
+                  <div className="autodiag-field">
+                    <label>N° d'immatriculation (NINEA ou RCCM) <span className="req">*</span></label>
+                    <input
+                      type="text"
+                      name="nineaRccm"
+                      required
+                      value={contactForm.nineaRccm}
+                      onChange={(e) => setContactForm({ ...contactForm, nineaRccm: e.target.value })}
+                      placeholder="Ex : SN-DKR-2023-B-12345 / NINEA 001234567"
+                    />
                   </div>
 
-                  {contactForm.recontact === 'Oui' && (
-                    <div style={{ marginTop: '20px', textAlign: 'right' }}>
-                      <button type="submit" className="btn-pill btn-pill-orange" disabled={contactStatus.loading}>
-                        <Send size={16} /> {contactStatus.loading ? 'Envoi en cours...' : 'Transmettre ma demande'}
-                      </button>
-                    </div>
-                  )}
-                </form>
-              </div>
-            )}
+                  <div className="autodiag-field">
+                    <label>Nom et Prénom du déclarant <span className="req">*</span></label>
+                    <input
+                      type="text"
+                      name="nom"
+                      required
+                      value={contactForm.nom}
+                      onChange={(e) => setContactForm({ ...contactForm, nom: e.target.value })}
+                      placeholder="Ex : Amadou Diallo"
+                    />
+                  </div>
+
+                  <div className="autodiag-field">
+                    <label>Fonction au sein de l'organisation <span className="req">*</span></label>
+                    <input
+                      type="text"
+                      name="fonction"
+                      required
+                      value={contactForm.fonction}
+                      onChange={(e) => setContactForm({ ...contactForm, fonction: e.target.value })}
+                      placeholder="Ex : Directeur Technique / Responsable QHSE / DG"
+                    />
+                  </div>
+
+                  <div className="autodiag-field">
+                    <label>Email professionnel de réception <span className="req">*</span></label>
+                    <input
+                      type="email"
+                      name="email"
+                      required
+                      value={contactForm.email}
+                      onChange={(e) => setContactForm({ ...contactForm, email: e.target.value })}
+                      placeholder="a.diallo@entreprise.com"
+                    />
+                  </div>
+
+                  <div className="autodiag-field">
+                    <label>Téléphone / WhatsApp professionnel <span className="req">*</span></label>
+                    <input
+                      type="tel"
+                      name="telephone"
+                      required
+                      value={contactForm.telephone}
+                      onChange={(e) => setContactForm({ ...contactForm, telephone: e.target.value })}
+                      placeholder="+221 77 000 00 00"
+                    />
+                  </div>
+
+                  <div className="autodiag-field">
+                    <label>Sujet prioritaire d'intérêt</label>
+                    <select 
+                      name="theme" 
+                      value={contactForm.theme || diagnosticResults.priorites[0]?.title || ''} 
+                      onChange={(e) => setContactForm({ ...contactForm, theme: e.target.value })}
+                    >
+                      {MODULES_CONFIG.map(m => (
+                        <option key={m.id} value={m.title}>
+                          {m.title} {m.id === diagnosticResults.priorites[0]?.id ? '(Priorité n°1)' : ''}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div className="autodiag-field">
+                    <label>Précision ou contrainte spécifique</label>
+                    <input
+                      type="text"
+                      name="echeance"
+                      value={contactForm.echeance}
+                      onChange={(e) => setContactForm({ ...contactForm, echeance: e.target.value })}
+                      placeholder="Ex : Audit obligatoire, projet solaire, conformité client..."
+                    />
+                  </div>
+
+                  <div className="autodiag-field" style={{ gridColumn: '1 / -1' }}>
+                    <label>Commentaire ou demande particulière</label>
+                    <textarea
+                      rows="3"
+                      name="message"
+                      value={contactForm.message}
+                      onChange={(e) => setContactForm({ ...contactForm, message: e.target.value })}
+                      placeholder="Précisez tout élément utile pour nos ingénieurs..."
+                    ></textarea>
+                  </div>
+                </div>
+
+                <div className="autodiag-contact-box" style={{ marginTop: '16px' }}>
+                  <MapPin size={14} style={{ display: 'inline', verticalAlign: 'middle', marginRight: '5px' }} />
+                  <strong>SEnergyS Africa :</strong> Cabinet d'ingénierie et de conseil en transition énergétique et durable • Pôle Urbain de Diamniadio, Dakar, Sénégal.
+                </div>
+
+                <div style={{ marginTop: '20px', textAlign: 'right' }}>
+                  <button type="submit" className="btn-pill btn-pill-orange" disabled={contactStatus.loading}>
+                    <ShieldCheck size={16} /> {contactStatus.loading ? 'Vérification en cours...' : 'Valider mon entreprise & Recevoir le rapport complet'}
+                  </button>
+                </div>
+              </form>
+            </div>
 
             {/* Navigation Bas de Page */}
             <div className="autodiag-footer-nav" style={{ marginTop: '28px' }}>
@@ -1133,13 +1055,8 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
               </button>
               <div style={{ display: 'flex', gap: '10px' }}>
                 <button type="button" onClick={() => window.print()} className="btn-pill btn-pill-outline-gold">
-                  <Printer size={16} /> Imprimer le rapport PDF
+                  <Printer size={16} /> Imprimer la fiche résumé
                 </button>
-                {resultsTab !== 'contact' && (
-                  <button type="button" onClick={() => setResultsTab('contact')} className="btn-pill btn-pill-orange">
-                    Demander un accompagnement <ArrowRight size={16} />
-                  </button>
-                )}
               </div>
             </div>
           </div>
@@ -1159,9 +1076,9 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
               </div>
             </div>
             <div className="print-header-meta">
-              <div className="print-doc-badge">RAPPORT OFFICIEL D'AUTODIAGNOSTIC</div>
+              <div className="print-doc-badge">FICHE DE SYNTHÈSE D'AUTODIAGNOSTIC (PRÉ-RAPPORT)</div>
               <div className="print-doc-date">Date : {new Date().toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</div>
-              <div className="print-doc-ref">Réf : SESA-DIAG-{new Date().getFullYear()}-{profil.raisonSociale ? profil.raisonSociale.slice(0, 4).toUpperCase().replace(/[^A-Z0-9]/g, '') : 'ENTR'}</div>
+              <div className="print-doc-ref">Réf : SESA-SYNTH-{new Date().getFullYear()}-{profil.raisonSociale ? profil.raisonSociale.slice(0, 4).toUpperCase().replace(/[^A-Z0-9]/g, '') : 'ENTR'}</div>
             </div>
           </div>
 
@@ -1286,7 +1203,7 @@ Commentaire du client : ${contactForm.message || 'Aucun commentaire'}`
           {/* Pied de page officiel du rapport */}
           <div className="print-footer">
             <div className="print-methodo">
-              <strong>Cadre méthodologique :</strong> Estimations calculées selon les facteurs d'émission GIEC 2006 et le mix électrique Senelec. Ce document est un rapport de diagnostic préliminaire d'aide à la décision. Il permet de calibrer les démarches d'audit énergétique certifié ISO 50001, de dimensionnement EnR ou de structuration de finance climat.
+              <strong>Cadre méthodologique & Avertissement :</strong> Estimations calculées selon les déclarations de l'entreprise et les facteurs GIEC 2006. Ce document constitue une fiche de synthèse préliminaire d'aide à la décision. Le rapport technique exhaustif et personnalisé (audit détaillé des 6 axes et plan d'action d'ingénierie certifié) est transmis par SEnergyS Africa après vérification de l'immatriculation légale de l'entreprise (NINEA / RCCM).
             </div>
             <div className="print-footer-brand">
               <strong>SEnergyS Africa (SESA)</strong> — Société d'ingénierie et de conseil en développement durable<br />

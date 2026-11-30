@@ -1,12 +1,11 @@
 /**
- * Données officielles des 18 références et missions de SEnergyS Africa
- * Conformes à la liste officielle des références clients et bailleurs.
+ * Données officielles des références et missions récentes de SEnergyS Africa.
+ * Conformes aux descriptifs de projets transmis dans le document officiel des références.
  */
 
 export const officialReferences = [
   {
     id: 1,
-    rank: 1,
     title: "Étude sur la stratégie de mise en œuvre de la CDN du secteur des déchets",
     client: "GIZ",
     clientBadge: "GIZ",
@@ -15,21 +14,13 @@ export const officialReferences = [
     sectorLabel: "Bailleurs & Climat",
     country: "Sénégal",
     period: "2025 – 2026",
-    duration: "En cours",
-    summary: "Analyse du secteur des déchets et du niveau de mise en œuvre de la Contribution Déterminée au niveau National (CDN). Élaboration d’une stratégie budgétisée, avec identification des sources de financement, et proposition d’un dispositif MRV et d’un programme de renforcement des capacités.",
-    keyImpact: "Stratégie sectorielle CDN budgétisée & dispositif MRV opérationnel",
-    objectives: [
-      "Analyse approfondie du secteur des déchets et de la dynamique des émissions de GES",
-      "Évaluation du niveau actuel de mise en œuvre des engagements de la CDN",
-      "Élaboration d’une stratégie sectorielle globale et budgétisée",
-      "Identification des guichets et mécanismes de financement climat mobilisables",
-      "Proposition d’un dispositif MRV (Mesure, Notification et Vérification) pérenne",
-      "Conception d’un programme ciblé de renforcement des capacités institutionnelles"
-    ]
+    duration: "6 Mois",
+    summary: "Analyse du secteur des déchets et du niveau de mise en œuvre de la Contribution Déterminée au niveau National (CDN). Élaboration d’une stratégie budgétisée avec identification des sources de financement et proposition d’un dispositif MRV pérenne.",
+    projectDescription: "Analyse approfondie de la situation du secteur des déchets, des politiques publiques sectorielles et des projets en cours. Conduite d’une analyse SWOT sur les défis climatiques et identification des parties prenantes clés. Analyse du niveau actuel de mise en œuvre de la CDN et proposition de projets concrets pour soutenir la stratégie. Élaboration d’une stratégie globale budgétisée incluant les orientations stratégiques et l'identification des sources de financement climat. Diagnostic des cadres institutionnels et des systèmes de gestion de données existants, identification des lacunes pour la collecte de données MRV, et conception d’un programme pérenne de renforcement des capacités.",
+    keyImpact: "Stratégie sectorielle CDN budgétisée & dispositif MRV opérationnel"
   },
   {
     id: 2,
-    rank: 2,
     title: "Étude sur la stratégie de mise en œuvre de la CDN du secteur des combustibles domestiques",
     client: "GIZ",
     clientBadge: "GIZ",
@@ -38,22 +29,14 @@ export const officialReferences = [
     sectorLabel: "Bailleurs & Énergie",
     country: "Sénégal",
     period: "2025 – 2026",
-    duration: "En cours",
-    summary: "Analyse du sous-secteur des combustibles domestiques et des options d’atténuation inscrites dans la CDN. Élaboration d’un plan d’action budgétisé, d’un cadre institutionnel de suivi et d’un diagnostic du Système d’Information Énergétique comme base du MRV.",
-    keyImpact: "Plan d’action d’atténuation budgétisé & diagnostic du SIE pour le MRV",
-    objectives: [
-      "Analyse du sous-secteur des combustibles domestiques et des filières de cuisson propre",
-      "Évaluation des options d’atténuation inscrites dans la CDN",
-      "Élaboration d’un plan d’action sectoriel budgétisé et phasé",
-      "Définition du cadre institutionnel de gouvernance et de suivi",
-      "Diagnostic du Système d’Information Énergétique (SIE) comme socle du MRV",
-      "Identification des besoins en renforcement des capacités et mobilisation des financements"
-    ]
+    duration: "6 Mois",
+    summary: "Analyse du sous-secteur des combustibles domestiques et des options d’atténuation inscrites dans la CDN. Élaboration d’un plan d’action budgétisé, d’un cadre institutionnel de suivi et diagnostic du Système d’Information Énergétique (SIE) comme socle du MRV.",
+    projectDescription: "Analyse approfondie du sous-secteur : cadre politique, évolution des consommations, projets en cours et intégration dans la CDN. Réalisation d'une analyse SWOT pour évaluer les défis climatiques, identification des acteurs clés (publics, privés, partenaires financiers) et inventaire des initiatives existantes pour créer des synergies. Analyse des options d’atténuation de la CDN et propositions de révision réaliste des objectifs. Élaboration de stratégies spécifiques par option et préparation d’un plan d’action budgétisé précisant les financements mobilisables. Diagnostic du Système d’Information Énergétique (SIE) comme base du MRV et plan d’opérationnalisation institutionnel.",
+    keyImpact: "Plan d’action d’atténuation budgétisé & diagnostic du SIE pour le MRV"
   },
   {
     id: 3,
-    rank: 3,
-    title: "Cartographie du potentiel du Typha australis à Pikine",
+    title: "Cartographie du potentiel du Typha Australis dans la ville de Pikine pour la valorisation en bio-charbon et matériau de construction",
     client: "Ville de Pikine",
     clientBadge: "Ville de Pikine",
     clientLogo: "/assets/partners/logos/ville-de-pikine.png",
@@ -61,109 +44,58 @@ export const officialReferences = [
     sectorLabel: "Villes & Territoires",
     country: "Sénégal",
     period: "2025",
-    duration: "Mission d’expertise",
-    summary: "Évaluation et cartographie du potentiel de typha dans la zone du Technopole en vue de sa valorisation en bio-charbon et en matériau de construction, avec analyse des risques environnementaux associés.",
-    keyImpact: "Cartographie spatiale du Typha & plan de valorisation en bio-charbon et écoconstruction",
-    objectives: [
-      "Évaluation quantitative et spatiale du gisement de Typha australis au Technopole",
-      "Cartographie SIG des zones de prolifération, densités et accessibilité",
-      "Étude de valorisation en bio-charbon et combustibles alternatifs",
-      "Analyse des opportunités de valorisation en éco-matériaux de construction",
-      "Évaluation rigoureuse des impacts et risques environnementaux associés à l’exploitation"
-    ]
+    duration: "5 Mois",
+    summary: "Évaluation et cartographie SIG du potentiel de Typha Australis au Technopole en vue de sa valorisation industrielle en bio-charbon et éco-matériaux de construction, avec études de préfaisabilité d'unités de production.",
+    projectDescription: "Évaluation du potentiel total et de la quantité exploitable de typha dans la zone du Technopole de Pikine. Cartographie détaillée des zones à fort potentiel et évaluation rigoureuse des risques pour l’environnement et la faune. Évaluation des volumes de bio-charbon et de matériaux de construction exploitables annuellement, étude des procédés de fabrication et estimation des équipements et de la main-d'œuvre requis pour deux unités industrielles. Réalisation des études de préfaisabilité technico-économiques complètes pour l’installation d’une unité de bio-charbon et d’une unité de fabrication de matériaux de construction.",
+    keyImpact: "Cartographie spatiale du Typha & études de préfaisabilité d'unités de valorisation"
   },
   {
     id: 4,
-    rank: 4,
-    title: "Stratégie quinquennale de développement de l’industrie verte au Sénégal",
-    client: "Bureau de Mise à Niveau / Ministère du Commerce",
-    clientBadge: "BMN / Min. Commerce",
+    title: "Élaboration d’une stratégie quinquennale de développement de l’industrie verte au Sénégal (SNIV)",
+    client: "Bureau de Mise à Niveau (BMN) / Ministère du Commerce et de l'Industrie",
+    clientBadge: "BMN / MINCOM",
     clientLogo: "/assets/partners/logos/bmn.jpg",
     sector: "public",
     sectorLabel: "Secteur Public & Stratégie",
     country: "Sénégal",
     period: "2026",
-    duration: "Mission stratégique",
-    summary: "Élaboration de la stratégie nationale d’industrialisation verte : diagnostic environnemental du tissu industriel, identification des filières porteuses, évaluation des investissements requis et définition des plans d’action et du cadre institutionnel de mise en œuvre.",
-    keyImpact: "Stratégie nationale quinquennale d’industrialisation verte et plan d’investissement",
-    objectives: [
-      "Diagnostic environnemental et énergétique global du tissu industriel national",
-      "Identification et priorisation des filières industrielles vertes porteuses",
-      "Chiffrage et évaluation des investissements technologiques et financiers requis",
-      "Élaboration des plans d’action opérationnels sectoriels",
-      "Structuration du cadre institutionnel, réglementaire et fiscal de mise en œuvre"
-    ]
+    duration: "5 Mois",
+    summary: "Élaboration de la stratégie nationale d’industrialisation verte : diagnostic environnemental du tissu industriel, identification des filières porteuses, taxonomie verte et plan d'investissement opérationnel.",
+    projectDescription: "Évaluation de la situation actuelle des industries nationales en termes d'impacts environnementaux, d'innovation technologique et de contraintes opérationnelles. Identification des défis écologiques prioritaires et détermination des opportunités de développement durable pour les entreprises. Repérage des filières industrielles et produits pouvant bénéficier d'un positionnement écologique d'avenir. Proposition de solutions et technologies propres pour produire durablement selon les standards internationaux. Analyse des investissements requis et détermination de l'éligibilité selon une taxonomie verte nationale. Définition des plans d'action opérationnels, des indicateurs de performance, du cadre institutionnel et du système de suivi-évaluation.",
+    keyImpact: "Stratégie nationale quinquennale d’industrialisation verte (SNIV) et plan d’investissement"
   },
   {
     id: 5,
-    rank: 5,
-    title: "Conception de trois MOOC sur l’efficacité énergétique, l’écoconstruction et les énergies renouvelables",
+    title: "Conception et mise en œuvre de trois MOOC sur l’efficacité énergétique, l’écoconstruction et les énergies renouvelables",
     client: "Metropolis / Projet MGET",
-    clientBadge: "Metropolis / Projet MGET",
+    clientBadge: "Metropolis / MGET",
     clientLogo: "/assets/partners/logos/metropolis.svg",
     sector: "formation",
     sectorLabel: "Formation & Digital",
-    country: "Sénégal & Régional",
+    country: "Toute l'Afrique",
     period: "2026",
-    duration: "Ingénierie e-learning",
-    summary: "Conception et production de trois cours en ligne adaptés au contexte sénégalais et ouest-africain, structurés en modules avec études de cas et système d’évaluation des acquis.",
-    keyImpact: "3 cours en ligne certifiants (MOOC) pour les professionnels de la sous-région",
-    objectives: [
-      "Ingénierie pédagogique et scénarisation multimédia des 3 parcours de formation en ligne",
-      "Module 1 : Efficacité énergétique dans les bâtiments et procédés industriels",
-      "Module 2 : Écoconstruction, matériaux locaux et conception bioclimatique",
-      "Module 3 : Intégration et dimensionnement des énergies renouvelables",
-      "Développement d’études de cas pratiques ancrées dans le contexte ouest-africain",
-      "Conception du système d’évaluation des acquis, quiz interactifs et délivrance d’attestations"
-    ]
+    duration: "3 Mois",
+    summary: "Conception et ingénierie pédagogique de trois cours en ligne certifiants (MOOC) contextualisés aux réalités climatiques ouest-africaines, avec études de cas et évaluation des acquis.",
+    projectDescription: "Élaboration de contenus pédagogiques spécialisés adaptés aux décideurs métropolitains, techniciens et ingénieurs africains. Intégration d’études de cas et d’exemples d'ingénierie contextualisés au Sénégal et en Afrique de l'Ouest. Structuration d'une architecture pédagogique modulaire axée sur trois thématiques majeures : l'efficacité énergétique des bâtiments et procédés, l'écoconstruction en matériaux locaux, et le dimensionnement des énergies renouvelables. Déploiement d'une approche interactive et asynchrone sur plateforme digitale et mise en place d'un système complet d'évaluation des compétences acquises.",
+    keyImpact: "3 cours en ligne certifiants (MOOC) pour les professionnels de la transition énergétique"
   },
   {
     id: 6,
-    rank: 6,
-    title: "Assistance à la mise en place d’un SMEn selon la norme ISO 50001:2018",
+    title: "Assistance à la mise en place d’un Système de Management de l’Énergie (SMEn) selon la norme ISO 50001:2018",
     client: "NMA Sanders",
     clientBadge: "NMA Sanders",
     clientLogo: "/assets/partners/logos/nma.jpg",
     sector: "industrie",
-    sectorLabel: "Industrie & Management Énergie",
+    sectorLabel: "Industrie & Agroalimentaire",
     country: "Sénégal",
     period: "Depuis 2024",
     duration: "Accompagnement continu",
-    summary: "Accompagnement de l’entreprise dans la mise en place de son Système de Management de l’Énergie conforme à la norme ISO 50001, incluant la revue énergétique, les procédures et la formation de l’équipe ISO.",
-    keyImpact: "Système de management de l’énergie ISO 50001 déployé & réduction durable des consommations",
-    objectives: [
-      "Réalisation de la revue énergétique initiale et cartographie des Usages Énergétiques Significatifs (UES)",
-      "Définition des Indicateurs de Performance Énergétique (IPÉ) et Situations Énergétiques de Référence (SEnB)",
-      "Élaboration des procédures documentées, du plan de comptage et de mesurage",
-      "Formation et montée en compétences de l’équipe et du comité énergie interne",
-      "Réalisation des audits à blanc et préparation à la certification officielle ISO 50001:2018"
-    ]
+    summary: "Accompagnement d’un leader agroalimentaire dans le déploiement de son SMEn conforme ISO 50001 : revue énergétique, plan de comptage, procédures et formation de l'équipe ISO.",
+    projectDescription: "Détermination du domaine d’application du Système de Management de l’Énergie à l'échelle des unités de production. Collecte et analyse instrumentée des données énergétiques et des principales utilités industrielles. Identification et hiérarchisation des Usages Énergétiques Significatifs (UES), définition des Indicateurs de Performance Énergétique (IPÉ) et des Situations Énergétiques de Référence (SEnB). Validation du plan d’action de suivi avec les responsables d'exploitation. Élaboration et mise en place des procédures documentées conformes à la norme ISO 50001 version 2018, formation intensive de l’équipe ISO interne et préparation aux audits de certification.",
+    keyImpact: "Système de management ISO 50001 déployé & optimisation durable des consommations"
   },
   {
     id: 7,
-    rank: 7,
-    title: "Programme de Mise à Niveau des entreprises du Sénégal",
-    client: "Bureau de Mise à Niveau",
-    clientBadge: "Bureau de Mise à Niveau",
-    clientLogo: "/assets/partners/logos/bmn.jpg",
-    sector: "industrie",
-    sectorLabel: "Industrie & PME",
-    country: "Sénégal",
-    period: "2019 – 2024",
-    duration: "Multi-entreprises",
-    summary: "Diagnostic stratégique et élaboration de plans de mise à niveau et de business plans pour plusieurs PME (VEMAR, KAOPLAST, AgroSaffi, KANERGY, CasiaBio, USM, SetTIC), avec identification des sources de financement.",
-    keyImpact: "Diagnostics stratégiques et business plans financés pour 7 PME industrielles majeures",
-    objectives: [
-      "Diagnostics stratégiques, organisationnels, productifs et énergétiques à 360°",
-      "Accompagnement sur mesure de 7 PME : VEMAR, KAOPLAST, AgroSaffi, KANERGY, CasiaBio, USM, SetTIC",
-      "Élaboration des plans de mise à niveau globaux et business plans bancables",
-      "Intégration systématique des volets transition écologique et efficacité des ressources",
-      "Structuration des dossiers d'investissement et mobilisation des primes et crédits d'appui"
-    ]
-  },
-  {
-    id: 8,
-    rank: 8,
     title: "Efficacité énergétique du secteur privé pharmaceutique du Sénégal",
     client: "GIZ",
     clientBadge: "GIZ",
@@ -172,20 +104,13 @@ export const officialReferences = [
     sectorLabel: "Bailleurs & Industrie",
     country: "Sénégal",
     period: "2024",
-    duration: "6 mois",
-    summary: "Audits énergétiques de cinq sites de production pharmaceutique et élaboration de plans d’actions d’efficacité énergétique, complétés par une formation des industriels et un suivi des recommandations.",
-    keyImpact: "Audits énergétiques instrumentés de 5 laboratoires pharmaceutiques & plan de décarbonation",
-    objectives: [
-      "Audits énergétiques instrumentés sur 5 sites majeurs de fabrication pharmaceutique",
-      "Bilan thermique et électrique des utilités critiques (HVAC, vapeur, air comprimé, eau PPI)",
-      "Élaboration des plans d’actions d’efficacité énergétique avec protocoles de mesure et vérification (M&V)",
-      "Formation de 2 jours des directeurs techniques et de maintenance des 5 sites industriels",
-      "Accompagnement et suivi opérationnel des recommandations à investissement court terme sur 6 mois"
-    ]
+    duration: "6 Mois",
+    summary: "Audits énergétiques détaillés de cinq sites de production pharmaceutique et élaboration de plans d’actions d’efficacité énergétique avec protocole M&V et formation technique.",
+    projectDescription: "Cadrage de la mission et collecte approfondie des données de consommation sur les cinq principaux sites de fabrication pharmaceutique du pays. Réalisation des bilans thermiques et électriques complets des utilités critiques (HVAC, vapeur, air comprimé, eau PPI). Élaboration d'un plan d’actions d’efficacité énergétique pour chaque site, incluant le protocole de mesurage et vérification (M&V), l’analyse des risques industriels et les préconisations techniques. Organisation d'un cycle de formation de 2 jours destiné aux directeurs techniques et responsables maintenance des 5 sites, complété par un accompagnement et un suivi sur 6 mois des mesures d’économies d’énergie à investissement court terme.",
+    keyImpact: "Audits énergétiques instrumentés de 5 laboratoires pharmaceutiques & plans de décarbonation"
   },
   {
-    id: 9,
-    rank: 9,
+    id: 8,
     title: "Énergies renouvelables et efficacité énergétique dans les bâtiments publics à Dakar",
     client: "GIZ / Ville de Dakar",
     clientBadge: "GIZ / Ville de Dakar",
@@ -194,212 +119,24 @@ export const officialReferences = [
     sectorLabel: "Villes & Bâtiments",
     country: "Sénégal",
     period: "2023 – 2024",
-    duration: "12 mois",
-    summary: "Audits énergétiques et préparation technique de l’installation de systèmes solaires photovoltaïques avec stockage sur 23 bâtiments municipaux, en appui à la prise de décision de la Ville et à la passation des marchés.",
-    keyImpact: "Dossiers d'ingénierie et DAO pour solariser avec stockage 23 bâtiments municipaux de Dakar",
-    objectives: [
-      "Audits énergétiques approfondis de 23 bâtiments municipaux (hôtels de ville, écoles, centres de santé)",
-      "Dimensionnement technique optimal de générateurs solaires PV avec stockage par batteries",
-      "Vérification des structures de toiture, calepinage et simulation PVSyst",
-      "Rédaction des cahiers des clauses techniques et dossiers de passation des marchés (DAO)",
-      "Assistance technique à la Ville de Dakar et à la GIZ pour l’évaluation des offres"
-    ]
+    duration: "19 Mois",
+    summary: "Audits énergétiques et dossiers techniques de passation des marchés pour l’installation de centrales solaires photovoltaïques avec stockage sur batterie sur 23 bâtiments municipaux.",
+    projectDescription: "Préparation et cadrage des aspects techniques pour l'intégration de générateurs solaires photovoltaïques, de mesures d'efficacité énergétique et de systèmes de stockage d'énergie par batterie sur 23 bâtiments municipaux de la Ville de Dakar. Réalisation des audits énergétiques instrumentés conformément aux meilleurs standards internationaux et établissement des situations de référence. Élaboration des exigences techniques et des spécifications d'ingénierie sur mesure pour les systèmes de stockage d'énergie par batterie dans les bâtiments pilotes. Rédaction des dossiers de consultation des entreprises (DAO) et renforcement des capacités techniques des équipes locales de mise en œuvre.",
+    keyImpact: "Dossiers d'ingénierie et DAO pour la solarisation avec stockage de 23 bâtiments municipaux"
   },
   {
-    id: 10,
-    rank: 10,
-    title: "Initiative Villes Durables – Faisabilité de six projets pilotes dans le parc industriel de Diamniadio",
-    client: "Initiative Villes Durables / APROSI",
-    clientBadge: "Villes Durables / APROSI",
-    clientLogo: "/assets/partners/logos/aprosi.jpg",
-    sector: "territoires",
-    sectorLabel: "Villes Durables & Parcs",
-    country: "Sénégal",
-    period: "2021",
-    duration: "Étude de faisabilité",
-    summary: "Études de faisabilité technico-économique de six projets pilotes d’énergies renouvelables, d’efficacité énergétique et de gestion des déchets, sur la base du diagnostic Production Propre réalisé sur le parc.",
-    keyImpact: "6 études de faisabilité bancables d'éco-parc industriel livrées pour le parc de Diamniadio",
-    objectives: [
-      "Exploitation du diagnostic Production Plus Propre (P+P) mené sur la plateforme industrielle",
-      "Études technico-économiques détaillées de 6 projets pilotes à fort impact environnemental",
-      "Volet EnR : centrales solaires photovoltaïques en toiture et alimentation sécurisée",
-      "Volet Efficacité énergétique : optimisation des moteurs, de l’éclairage et des utilités",
-      "Volet Économie circulaire : valorisation et valorisation matière des flux de déchets industriels"
-    ]
-  },
-  {
-    id: 11,
-    rank: 11,
-    title: "Étude de faisabilité d’une installation photovoltaïque",
-    client: "Bureau de Mise à Niveau",
-    clientBadge: "Bureau de Mise à Niveau",
-    clientLogo: "/assets/partners/logos/bmn.jpg",
-    sector: "public",
-    sectorLabel: "Secteur Public & Solaire",
-    country: "Sénégal",
-    period: "2021",
-    duration: "Ingénierie solaire",
-    summary: "Analyse des consommations, dimensionnement d’une installation solaire photovoltaïque et évaluation de sa viabilité environnementale et financière.",
-    keyImpact: "Dossier d’ingénierie et modèle financier pour centrale solaire en autoconsommation",
-    objectives: [
-      "Analyse des courbes de charge électriques et profils de consommation du site",
-      "Dimensionnement technique du champ photovoltaïque et sélection des onduleurs",
-      "Modélisation de la production solaire et du taux d’autoconsommation sous PVSyst",
-      "Évaluation financière détaillée : TRI, VAN, durée de retour sur investissement",
-      "Bilan environnemental et estimation des tonnes de CO2 évitées sur 25 ans"
-    ]
-  },
-  {
-    id: 12,
-    rank: 12,
-    title: "Conception de la Contribution Déterminée Nationale industrielle",
-    client: "Ministère de l’Environnement et du Développement Durable",
-    clientBadge: "Ministère de l’Environnement",
-    clientLogo: "/assets/partners/logos/mete.jpg",
-    sector: "public",
-    sectorLabel: "Secteur Public & CDN",
-    country: "Sénégal",
-    period: "2017 – 2018",
-    duration: "24 mois",
-    summary: "Évaluation des émissions de gaz à effet de serre de l’industrie sénégalaise, construction du scénario de référence et proposition des mesures d’atténuation et du dispositif de suivi pour la CDN.",
-    keyImpact: "Document officiel de la CDN industrielle remis et officiellement validé par l’État du Sénégal",
-    objectives: [
-      "Évaluation et inventaire complet des émissions de Gaz à Effet de Serre de l’industrie sénégalaise",
-      "Construction du scénario de référence « Business as Usual » aligné sur le Plan Sénégal Émergent",
-      "Identification et priorisation des mesures d’atténuation pour les scénarios inconditionnel et conditionnel",
-      "Conception du schéma de Mesure, Notification et Vérification (MRV) pour le sous-secteur industriel",
-      "Organisation des ateliers nationaux de concertation et de validation avec les parties prenantes"
-    ]
-  },
-  {
-    id: 13,
-    rank: 13,
-    title: "Assistance technique en efficacité énergétique",
-    client: "DUOPHARM",
-    clientBadge: "DUOPHARM",
-    clientLogo: "/assets/partners/logos/duopharm.svg",
-    sector: "industrie",
-    sectorLabel: "Industrie & Tertiaire",
-    country: "Sénégal",
-    period: "2017",
-    duration: "Assistance technique",
-    summary: "Audits énergétiques des sites de Dakar et de Tambacounda, sensibilisation du personnel et appui énergétique à la conception de nouveaux bâtiments.",
-    keyImpact: "Plan d'économies d'énergie multi-sites et prescription bioclimatique pour les nouvelles infrastructures",
-    objectives: [
-      "Audits énergétiques complets des plateformes de stockage et distribution de Dakar et Tambacounda",
-      "Optimisation des installations de climatisation centrale, froid et groupes électrogènes",
-      "Programme de sensibilisation et de formation du personnel aux bonnes pratiques d’écogestes",
-      "Assistance technique à la conception énergétique et bioclimatique des nouveaux bâtiments"
-    ]
-  },
-  {
-    id: 14,
-    rank: 14,
-    title: "Potentiel de la cogénération et de la trigénération au Sénégal",
-    client: "ENDA Énergie",
-    clientBadge: "ENDA Énergie",
-    clientLogo: "/assets/partners/logos/enda-energy.svg",
-    sector: "bailleurs",
-    sectorLabel: "Énergie & Recherche",
-    country: "Sénégal",
-    period: "2017",
-    duration: "Étude sectorielle",
-    summary: "Évaluation du potentiel de déploiement de ces technologies dans les secteurs industriel et tertiaire, à partir d’un benchmark et de dix études de cas extrapolées à l’échelle nationale.",
-    keyImpact: "Étude nationale de référence sur la cogénération et la récupération de chaleur fatale",
-    objectives: [
-      "Benchmark des technologies éprouvées de co/trigénération adaptées au tissu économique sénégalais",
-      "Réalisation de 10 études de cas détaillées en milieu industriel et tertiaire",
-      "Modélisation énergétique, thermodynamique et rentabilité technico-financière",
-      "Extrapolation statistique du gisement potentiel à l’échelle du pays",
-      "Recommandations réglementaires et contractuelles pour faciliter l'injection et la valorisation"
-    ]
-  },
-  {
-    id: 15,
-    rank: 15,
-    title: "Diagnostic de mise à niveau allégée d’entreprises",
-    client: "Bureau de Mise à Niveau",
-    clientBadge: "Bureau de Mise à Niveau",
+    id: 9,
+    title: "Programme de Mise à Niveau des entreprises industrielles du Sénégal",
+    client: "Bureau de Mise à Niveau (BMN)",
+    clientBadge: "BMN",
     clientLogo: "/assets/partners/logos/bmn.jpg",
     sector: "industrie",
     sectorLabel: "Industrie & PME",
     country: "Sénégal",
-    period: "2019 – 2020",
-    duration: "Diagnostic groupé",
-    summary: "Diagnostic de cinq entreprises (SetTIC, Schuller, Groupe 2IC, DMS, Etounature) et élaboration de leurs business plans et programmes d’investissements prioritaires.",
-    keyImpact: "Diagnostics et validation des plans d’investissements prioritaires pour 5 entreprises",
-    objectives: [
-      "Diagnostics stratégiques et opérationnels allégés de 5 entreprises : SetTIC, Schuller, Groupe 2IC, DMS, Etounature",
-      "Analyse de la compétitivité, des procédés de production et de l'efficacité énergétique",
-      "Élaboration des business plans stratégiques et plans d'affaires",
-      "Définition des programmes d’investissements prioritaires éligibles aux primes BMN",
-      "Défense des dossiers devant le Comité de Pilotage pour l’octroi des financements"
-    ]
-  },
-  {
-    id: 16,
-    rank: 16,
-    title: "Mise en place d’un système de management qualité-environnement et certification e-Stewards",
-    client: "SetTIC",
-    clientBadge: "SetTIC",
-    clientLogo: "/assets/partners/logos/settic.png",
-    sector: "industrie",
-    sectorLabel: "Économie Circulaire & Normes",
-    country: "Sénégal",
-    period: "2020 – 2021",
-    duration: "Accompagnement certification",
-    summary: "Accompagnement de l’entreprise dans la mise en place de son système de management intégré et l’obtention de la certification e-Stewards pour le recyclage des déchets électroniques.",
-    keyImpact: "Obtention de la certification internationale e-Stewards pour le recyclage responsable des DEEE",
-    objectives: [
-      "Mise en place d'un système de management intégré Qualité et Environnement",
-      "Alignement rigoureux sur le référentiel international e-Stewards pour les DEEE",
-      "Mise en conformité de la traçabilité des déchets dangereux et des filières d'aval",
-      "Formation et sensibilisation approfondie des opérateurs et techniciens de l'usine",
-      "Accompagnement complet jusqu'à la réussite de l'audit de certification par organisme accrédité"
-    ]
-  },
-  {
-    id: 17,
-    rank: 17,
-    title: "Initiative Villes Durables – Énergies renouvelables et gestion des déchets dans les parcs industriels",
-    client: "EY / ONUDI",
-    clientBadge: "EY / ONUDI",
-    clientLogo: "/assets/partners/logos/ey.jpg",
-    sector: "bailleurs",
-    sectorLabel: "Bailleurs & Territoires",
-    country: "Sénégal",
-    period: "2019 – 2021",
-    duration: "2 ans",
-    summary: "Élaboration d’une stratégie de conception et de gestion des parcs industriels durables, et renforcement des capacités de l’AEME, de l’APROSI et des parties prenantes.",
-    keyImpact: "Stratégie nationale d’éco-parcs industriels durables & renforcement institutionnel AEME / APROSI",
-    objectives: [
-      "Élaboration d’une stratégie directrice pour la conception, l’aménagement et la gestion des éco-parcs industriels",
-      "Intégration systématique des énergies renouvelables et des solutions d’efficacité énergétique",
-      "Structuration de la gestion intégrée et de la valorisation circulaire des déchets industriels",
-      "Renforcement des capacités techniques et institutionnelles de l’AEME, de l’APROSI et des parties prenantes",
-      "Animation d’ateliers nationaux de formation et de dissémination des principes d’écologie industrielle"
-    ]
-  },
-  {
-    id: 18,
-    rank: 18,
-    title: "MCA Bénin II – Audit énergétique de 20 bâtiments publics et 10 industries",
-    client: "SGS / MCA Bénin II",
-    clientBadge: "SGS / MCA Bénin II",
-    clientLogo: "/assets/partners/logos/sgs.png",
-    sector: "territoires",
-    sectorLabel: "Bâtiments & Industrie",
-    country: "Bénin",
-    period: "2019 – 2021",
-    duration: "Programme régional",
-    summary: "Pilotage des audits énergétiques, développement de méthodologies adaptées au contexte ouest-africain et accompagnement des industries vers la norme ISO 50001.",
-    keyImpact: "Audits énergétiques instrumentés de 20 bâtiments publics et 10 industries au Bénin",
-    objectives: [
-      "Pilotage technique des missions d’audit énergétique instrumenté de 20 bâtiments publics et centres hospitaliers",
-      "Réalisation de 10 audits énergétiques approfondis d'unités industrielles béninoises",
-      "Développement de méthodologies d’audit énergétique adaptées aux réalités ouest-africaines",
-      "Accompagnement des gestionnaires industriels vers la mise en œuvre de la norme ISO 50001",
-      "Élaboration des prescriptions techniques pour les investissements prioritaires d’économie d’énergie"
-    ]
+    period: "2019 – 2024",
+    duration: "Multi-entreprises",
+    summary: "Diagnostics stratégiques à 360°, élaboration de plans de mise à niveau et de business plans d'investissements pour plusieurs PME industrielles (VEMAR, KAOPLAST, AgroSaffi, KANERGY, CasiaBio, USM, SetTIC).",
+    projectDescription: "Visite détaillée des sites industriels et analyse approfondie des fonctions de production, d'organisation et de gestion énergétique. Élaboration des matrices SWOT et formulation de préconisations techniques ciblées. Validation des programmes d’investissements prioritaires, consultation des fournisseurs et sélection des technologies d'efficacité des ressources. Rédaction des business plans bancables et identification des sources de financement mobilisables. Préparation et soutenance des dossiers d'investissement devant le Comité de Pilotage (Copil) du Bureau de Mise à Niveau pour l'octroi des primes et financements d'appui.",
+    keyImpact: "Diagnostics stratégiques et business plans d'investissements validés pour les PME industrielles"
   }
 ];

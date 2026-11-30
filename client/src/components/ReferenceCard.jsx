@@ -81,9 +81,9 @@ export default function ReferenceCard({ item }) {
         </div>
       )}
 
-      {/* E. Détails de la mission (Dépliable) */}
-      {item.objectives && item.objectives.length > 0 && (
-        <div>
+      {/* E. Descriptif du projet (Remplace le détail des prestations) */}
+      {(item.projectDescription || (item.objectives && item.objectives.length > 0)) && (
+        <div className="ref-project-desc-box">
           <button
             type="button"
             onClick={() => setShowDetails(!showDetails)}
@@ -91,20 +91,35 @@ export default function ReferenceCard({ item }) {
             aria-expanded={showDetails}
           >
             <span>
-              {showDetails ? 'Masquer les détails' : `Détails de la mission (${item.objectives.length})`}
+              {showDetails ? 'Masquer le descriptif du projet' : 'Descriptif du projet'}
             </span>
             {showDetails ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
           </button>
 
           {showDetails && (
-            <ul className="ref-details-list">
-              {item.objectives.map((obj, i) => (
-                <li key={i} className="ref-details-item">
-                  <Check size={13} style={{ color: 'var(--color-orange)', flexShrink: 0, marginTop: '2px' }} />
-                  <span>{obj}</span>
-                </li>
-              ))}
-            </ul>
+            <div className="ref-project-desc-content" style={{
+              marginTop: '12px',
+              padding: '14px 16px',
+              borderRadius: '10px',
+              background: 'var(--theme-surface)',
+              border: '1px solid var(--theme-border)',
+              fontSize: '13.5px',
+              color: 'var(--theme-text)',
+              lineHeight: '1.65'
+            }}>
+              {item.projectDescription ? (
+                <p style={{ margin: 0 }}>{item.projectDescription}</p>
+              ) : (
+                <ul className="ref-details-list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
+                  {item.objectives.map((obj, i) => (
+                    <li key={i} className="ref-details-item" style={{ display: 'flex', gap: '8px', marginBottom: '6px' }}>
+                      <Check size={13} style={{ color: 'var(--color-orange)', flexShrink: 0, marginTop: '3px' }} />
+                      <span>{obj}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
           )}
         </div>
       )}

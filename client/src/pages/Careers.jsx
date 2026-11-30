@@ -231,7 +231,7 @@ export default function Careers() {
               </div>
               <h3>Impact Réel & Mesurable</h3>
               <p>
-                Vous travaillerez sur des chantiers concrets : réduction directe de consommations de fioul lourd,
+                Vous travaillerez sur des chantiers concrets : optimisation des utilités thermiques et de combustion,
                 intégration de solaire, audits certifiés ISO 50001 et éco-parcs industriels.
               </p>
             </div>
@@ -242,7 +242,7 @@ export default function Careers() {
               </div>
               <h3>Finance Climat & Standards Internationaux</h3>
               <p>
-                Nos équipes interviennent aux côtés des bailleurs de fonds internationaux (BOAD, AFD, UE, BAD)
+                Nos équipes interviennent aux côtés des bailleurs de fonds internationaux (BOAD, AFD, GCF, BAD)
                 et des banques régionales pour structurer des financements verts d'envergure.
               </p>
             </div>

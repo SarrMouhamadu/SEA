@@ -46,10 +46,8 @@ export default function Navbar() {
   const expertisesSections = [
     { label: 'Énergie Durable',              anchor: 'energie-durable' },
     { label: 'Production Propre',            anchor: 'production-propre' },
-    { label: 'Finance Climatique',           anchor: 'finance-climat' },
-    { label: 'Stratégies & Politiques',      anchor: 'strategies-politiques-publiques' },
-    { label: 'Innovation & Outils Digitaux', anchor: 'innovation-outils-digitaux' },
-    { label: 'Formation & Renforcement',     anchor: 'formation-innovation' },
+    { label: 'Finance Climat & ESG',         anchor: 'finance-climat' },
+    { label: 'Formation & Innovation',       anchor: 'formation-innovation' },
   ];
 
   const secteursSections = [

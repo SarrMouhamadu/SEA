@@ -97,7 +97,7 @@ export default function PartnerCarousel() {
       {/* Contrôles du Carousel */}
       <div className="partner-carousel-controls">
         <span className="partner-count-badge">
-          {partnersList.length} Entreprises & Institutions Partenaires
+          Écosystème Entreprises, Institutions & Partenaires
         </span>
 
         <div className="carousel-nav-btns">
