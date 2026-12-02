@@ -15,7 +15,7 @@ export const officialReferences = [
     country: "Sénégal",
     period: "2026",
     duration: "5 Mois",
-    summary: "Élaboration de la stratégie nationale d’industrialisation verte : diagnostic environnemental du tissu industriel, identification des filières porteuses, taxonomie verte et plan d'investissement opérationnel.",
+    summary: "Élaboration de la stratégie nationale d’industrialisation verte : diagnostic environnemental du tissu industriel, identification des filières porteuses, évaluation des investissements requis et définition des plans d’action et du cadre institutionnel de mise en œuvre.",
     projectDescription: "Évaluation de la situation actuelle des industries nationales en termes d'impacts environnementaux, d'innovation technologique et de contraintes opérationnelles. Identification des défis écologiques prioritaires et détermination des opportunités de développement durable pour les entreprises. Repérage des filières industrielles et produits pouvant bénéficier d'un positionnement écologique d'avenir. Proposition de solutions et technologies propres pour produire durablement selon les standards internationaux. Analyse des investissements requis et détermination de l'éligibilité selon une taxonomie verte nationale. Définition des plans d'action opérationnels, des indicateurs de performance, du cadre institutionnel et du système de suivi-évaluation.",
     keyImpact: "Stratégie nationale quinquennale d’industrialisation verte (SNIV) et plan d’investissement"
   },
