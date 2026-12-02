@@ -4,7 +4,7 @@ import Hero from '../components/Hero';
 import ContactForm from '../components/ContactForm';
 import AutoDiagnosticModal from '../components/AutoDiagnosticModal';
 import PartnerCarousel from '../components/PartnerCarousel';
-import { ArrowRight, TrendingDown, Gauge, ShieldCheck, Award, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowRight, TrendingDown, ShieldCheck, Award, Phone, Mail, ChevronLeft, ChevronRight } from 'lucide-react';
 
 /* ── Données expertises ─────────────────────────────────────── */
 const EXPERTISES = [
@@ -290,16 +290,6 @@ export default function Home() {
                 Toute l'Afrique
               </div>
               <p className="kpi-desc">Interventions et missions d'ingénierie sur l'ensemble du continent</p>
-            </div>
-
-            <div className="kpi-card">
-              <div className="kpi-icon-box">
-                <Gauge size={26} color="var(--color-gold)" />
-              </div>
-              <div className="kpi-val" style={{ fontFamily: 'var(--font-display)', fontSize: '28px', color: 'var(--color-dark-green)', fontWeight: 700 }}>
-                ISO 50001
-              </div>
-              <p className="kpi-desc">Systèmes de management de l'énergie & décarbonation certifiée</p>
             </div>
 
             <div className="kpi-card">
