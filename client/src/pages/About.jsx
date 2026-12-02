@@ -32,11 +32,11 @@ const internalExpertises = [
   },
   {
     title: "Production Propre",
-    desc: "Optimisation de la combustion industrielle, utilités thermiques (vapeur, froid), mise à niveau environnementale.",
+    desc: "Optimisation de la combustion industrielle, utilités thermiques (vapeur, froid), mise à niveau environnementale et énergétique.",
     icon: Flame
   },
   {
-    title: "Finance Climat & ESG",
+    title: "Finance Climat",
     desc: "Mobilisation des fonds climat, taxonomies vertes, mécanismes MRV et structuration de projets éligibles.",
     icon: TrendingUp
   },

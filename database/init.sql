@@ -204,8 +204,6 @@ CREATE TABLE IF NOT EXISTS `partners` (
 
 INSERT INTO `partners` (`name`, `category`, `logo_url`, `website`) VALUES
 ('Senelec', 'Énergie & Utilités', '/assets/partners/senelec.jpg', 'https://www.senelec.sn'),
-('AXA Assurances', 'Assurances & Risques', '/assets/partners/axa.jpeg', 'https://www.axa.sn'),
-('Toyota Sénégal', 'Industrie Automobile', '/assets/partners/toyota.png', 'https://toyota.sn'),
 ('Université Cheikh Anta Diop (UCAD)', 'Recherche & Enseignement Supérieur', '/assets/partners/ucad.jpg', 'https://www.ucad.sn');
 
 -- 6. Messages de Contact reçus

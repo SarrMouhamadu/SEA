@@ -10,7 +10,7 @@ import { ArrowRight, TrendingDown, Gauge, ShieldCheck, Award, Phone, Mail, Chevr
 const EXPERTISES = [
   { num: '01', title: 'Énergie durable',         img: '/assets/claude/expertise-energie-durable.jpg',       pos: '50% 70%' },
   { num: '02', title: 'Production propre',        img: '/assets/claude/expertise-production-propre.jpg',    pos: '60% 50%' },
-  { num: '03', title: 'Finance climat & ESG',     img: '/assets/claude/expertise-finance-esg.jpg',          pos: '50% 50%' },
+  { num: '03', title: 'Finance climat',           img: '/assets/claude/expertise-finance-esg.jpg',          pos: '50% 50%' },
   { num: '04', title: 'Formation & Innovation',   img: '/assets/claude/expertise-formation-innovation.jpg', pos: '30% 50%' },
 ];
 

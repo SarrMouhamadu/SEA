@@ -51,10 +51,8 @@ export const clientReferences = [
   { id: 39, name: "Energeco Afrique", category: "Efficacité Énergétique", logo: "/assets/partners/logos/energeco.jpg", type: "client" },
   { id: 40, name: "Schüller", category: "Équipements & Utilités", logo: "/assets/partners/logos/schuller.png", type: "client" },
   { id: 42, name: "G3A", category: "Développement Durable", logo: "/assets/partners/logos/g3a.jpg", type: "client" },
-  { id: 44, name: "Senelec", category: "Opérateur Électrique National", logo: "/assets/partners/senelec.jpg", type: "client" },
-  { id: 45, name: "AXA Assurances", category: "Assurance & Risques Climat", logo: "/assets/partners/axa.jpeg", type: "client" },
-  { id: 46, name: "Toyota Sénégal", category: "Mobilité Industrielle", logo: "/assets/partners/toyota.png", type: "client" }
+  { id: 44, name: "Senelec", category: "Opérateur Électrique National", logo: "/assets/partners/senelec.jpg", type: "client" }
 ];
 
-// Liste unifiée rétrocompatible avec SUNU en Agroalimentaire et rôles de partenaires validés
+// Liste unifiée rétrocompatible avec les rôles de partenaires validés
 export const partnersList = [...strategicPartners, ...clientReferences];

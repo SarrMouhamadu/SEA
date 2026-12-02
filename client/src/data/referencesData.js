@@ -6,6 +6,21 @@
 export const officialReferences = [
   {
     id: 1,
+    title: "Élaboration de la stratégie quinquennale de développement de l’industrie verte au Sénégal (SNIV)",
+    client: "Bureau de Mise à Niveau (BMN) / Ministère du Commerce et de l'Industrie",
+    clientBadge: "BMN / MINCOM",
+    clientLogo: "/assets/partners/logos/bmn.jpg",
+    sector: "public",
+    sectorLabel: "Secteur Public & Stratégie",
+    country: "Sénégal",
+    period: "2026",
+    duration: "5 Mois",
+    summary: "Élaboration de la stratégie nationale d’industrialisation verte : diagnostic environnemental du tissu industriel, identification des filières porteuses, taxonomie verte et plan d'investissement opérationnel.",
+    projectDescription: "Évaluation de la situation actuelle des industries nationales en termes d'impacts environnementaux, d'innovation technologique et de contraintes opérationnelles. Identification des défis écologiques prioritaires et détermination des opportunités de développement durable pour les entreprises. Repérage des filières industrielles et produits pouvant bénéficier d'un positionnement écologique d'avenir. Proposition de solutions et technologies propres pour produire durablement selon les standards internationaux. Analyse des investissements requis et détermination de l'éligibilité selon une taxonomie verte nationale. Définition des plans d'action opérationnels, des indicateurs de performance, du cadre institutionnel et du système de suivi-évaluation.",
+    keyImpact: "Stratégie nationale quinquennale d’industrialisation verte (SNIV) et plan d’investissement"
+  },
+  {
+    id: 2,
     title: "Étude sur la stratégie de mise en œuvre de la CDN du secteur des déchets",
     client: "GIZ",
     clientBadge: "GIZ",
@@ -20,7 +35,7 @@ export const officialReferences = [
     keyImpact: "Stratégie sectorielle CDN budgétisée & dispositif MRV opérationnel"
   },
   {
-    id: 2,
+    id: 3,
     title: "Étude sur la stratégie de mise en œuvre de la CDN du secteur des combustibles domestiques",
     client: "GIZ",
     clientBadge: "GIZ",
@@ -35,7 +50,7 @@ export const officialReferences = [
     keyImpact: "Plan d’action d’atténuation budgétisé & diagnostic du SIE pour le MRV"
   },
   {
-    id: 3,
+    id: 4,
     title: "Cartographie du potentiel du Typha Australis dans la ville de Pikine pour la valorisation en bio-charbon et matériau de construction",
     client: "Ville de Pikine",
     clientBadge: "Ville de Pikine",
@@ -48,21 +63,6 @@ export const officialReferences = [
     summary: "Évaluation et cartographie SIG du potentiel de Typha Australis au Technopole en vue de sa valorisation industrielle en bio-charbon et éco-matériaux de construction, avec études de préfaisabilité d'unités de production.",
     projectDescription: "Évaluation du potentiel total et de la quantité exploitable de typha dans la zone du Technopole de Pikine. Cartographie détaillée des zones à fort potentiel et évaluation rigoureuse des risques pour l’environnement et la faune. Évaluation des volumes de bio-charbon et de matériaux de construction exploitables annuellement, étude des procédés de fabrication et estimation des équipements et de la main-d'œuvre requis pour deux unités industrielles. Réalisation des études de préfaisabilité technico-économiques complètes pour l’installation d’une unité de bio-charbon et d’une unité de fabrication de matériaux de construction.",
     keyImpact: "Cartographie spatiale du Typha & études de préfaisabilité d'unités de valorisation"
-  },
-  {
-    id: 4,
-    title: "Élaboration d’une stratégie quinquennale de développement de l’industrie verte au Sénégal (SNIV)",
-    client: "Bureau de Mise à Niveau (BMN) / Ministère du Commerce et de l'Industrie",
-    clientBadge: "BMN / MINCOM",
-    clientLogo: "/assets/partners/logos/bmn.jpg",
-    sector: "public",
-    sectorLabel: "Secteur Public & Stratégie",
-    country: "Sénégal",
-    period: "2026",
-    duration: "5 Mois",
-    summary: "Élaboration de la stratégie nationale d’industrialisation verte : diagnostic environnemental du tissu industriel, identification des filières porteuses, taxonomie verte et plan d'investissement opérationnel.",
-    projectDescription: "Évaluation de la situation actuelle des industries nationales en termes d'impacts environnementaux, d'innovation technologique et de contraintes opérationnelles. Identification des défis écologiques prioritaires et détermination des opportunités de développement durable pour les entreprises. Repérage des filières industrielles et produits pouvant bénéficier d'un positionnement écologique d'avenir. Proposition de solutions et technologies propres pour produire durablement selon les standards internationaux. Analyse des investissements requis et détermination de l'éligibilité selon une taxonomie verte nationale. Définition des plans d'action opérationnels, des indicateurs de performance, du cadre institutionnel et du système de suivi-évaluation.",
-    keyImpact: "Stratégie nationale quinquennale d’industrialisation verte (SNIV) et plan d’investissement"
   },
   {
     id: 5,

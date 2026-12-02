@@ -46,7 +46,7 @@ export default function Navbar() {
   const expertisesSections = [
     { label: 'Énergie Durable',              anchor: 'energie-durable' },
     { label: 'Production Propre',            anchor: 'production-propre' },
-    { label: 'Finance Climat & ESG',         anchor: 'finance-climat' },
+    { label: 'Finance Climat',               anchor: 'finance-climat' },
     { label: 'Formation & Innovation',       anchor: 'formation-innovation' },
   ];
 

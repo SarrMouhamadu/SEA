@@ -1,17 +1,12 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { Link } from 'react-router-dom';
-import { Check, ArrowRight, Calendar, Clock, ChevronDown, ChevronUp, MapPin } from 'lucide-react';
+import { ArrowRight, Calendar, Clock, MapPin } from 'lucide-react';
 
 export default function ReferenceCard({ item }) {
-  const [showDetails, setShowDetails] = useState(false);
-
-  const countryLabel = item.country || '';
-
   const hasDuration = item.duration && item.duration !== "Mission d'ingénierie";
 
   return (
     <div className="card reference-card card-interactive">
-      
       {/* A. En-tête : Logo, Nom Client, Catégorie & Pays */}
       <div className="ref-card-header">
         <div className="ref-client-group">
@@ -73,58 +68,7 @@ export default function ReferenceCard({ item }) {
         </div>
       )}
 
-      {/* D. Principale réalisation */}
-      {item.keyImpact && (
-        <div className="ref-realisation-block">
-          <span className="ref-realisation-label">Principale réalisation</span>
-          <p className="ref-realisation-text">{item.keyImpact}</p>
-        </div>
-      )}
-
-      {/* E. Descriptif du projet (Remplace le détail des prestations) */}
-      {(item.projectDescription || (item.objectives && item.objectives.length > 0)) && (
-        <div className="ref-project-desc-box">
-          <button
-            type="button"
-            onClick={() => setShowDetails(!showDetails)}
-            className="ref-details-toggle"
-            aria-expanded={showDetails}
-          >
-            <span>
-              {showDetails ? 'Masquer le descriptif du projet' : 'Descriptif du projet'}
-            </span>
-            {showDetails ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
-          </button>
-
-          {showDetails && (
-            <div className="ref-project-desc-content" style={{
-              marginTop: '12px',
-              padding: '14px 16px',
-              borderRadius: '10px',
-              background: 'var(--theme-surface)',
-              border: '1px solid var(--theme-border)',
-              fontSize: '13.5px',
-              color: 'var(--theme-text)',
-              lineHeight: '1.65'
-            }}>
-              {item.projectDescription ? (
-                <p style={{ margin: 0 }}>{item.projectDescription}</p>
-              ) : (
-                <ul className="ref-details-list" style={{ margin: 0, padding: 0, listStyle: 'none' }}>
-                  {item.objectives.map((obj, i) => (
-                    <li key={i} className="ref-details-item" style={{ display: 'flex', gap: '8px', marginBottom: '6px' }}>
-                      <Check size={13} style={{ color: 'var(--color-orange)', flexShrink: 0, marginTop: '3px' }} />
-                      <span>{obj}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          )}
-        </div>
-      )}
-
-      {/* F. Action */}
+      {/* D. Action */}
       <div className="ref-action-box">
         <Link
           to="/contact"
@@ -134,7 +78,6 @@ export default function ReferenceCard({ item }) {
           Consulter un projet similaire <ArrowRight size={14} />
         </Link>
       </div>
-
     </div>
   );
 }

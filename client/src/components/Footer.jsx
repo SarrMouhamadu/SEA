@@ -18,7 +18,7 @@ export default function Footer() {
             </div>
             <p className="footer-desc">
               Accélérateur de performances durables en Afrique de l'Ouest. Expertise en ingénierie thermique,
-              efficacité énergétique des procédés, finance climat/ESG et formation.
+              efficacité énergétique des procédés, finance climat et formation.
             </p>
             <div className="footer-social-links">
               <a

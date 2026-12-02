@@ -206,8 +206,6 @@ module.exports = {
   ],
   partners: [
     { id: 1, name: 'Senelec', category: 'Énergie & Utilités', logo_url: '/assets/partners/senelec.jpg', website: 'https://www.senelec.sn' },
-    { id: 2, name: 'AXA Assurances', category: 'Assurances & Risques', logo_url: '/assets/partners/axa.jpeg', website: 'https://www.axa.sn' },
-    { id: 3, name: 'Toyota Sénégal', category: 'Industrie Automobile', logo_url: '/assets/partners/toyota.png', website: 'https://toyota.sn' },
     { id: 4, name: 'Université Cheikh Anta Diop (UCAD)', category: 'Recherche & Enseignement', logo_url: '/assets/partners/ucad.jpg', website: 'https://www.ucad.sn' }
   ]
 };
